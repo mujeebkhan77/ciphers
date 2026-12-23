@@ -6,5 +6,8 @@ features:
   - English and Urdu interface with right-to-left layout
   - Adjustable text size from 80% to 150% with saved preferences
   - High-contrast mode with saved preferences
-  - Responsive portal preview with keyboard-accessible controls
+  - Keyboard-accessible category selection with five inline icons
+  - Bilingual demo department routing with response times and escalation authorities
+  - Editable complaint drafting with browser dictation, sample phrases, and manual entry
+  - Local ticket filing with tracking IDs, deadline receipts, copy and read-aloud controls, and saved tickets
 ai_tools: OpenAI Codex for planning, implementation, documentation, and local checks
