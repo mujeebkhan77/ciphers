@@ -31,7 +31,7 @@ From the repository root, run `python -m http.server 8000 --bind 127.0.0.1 --dir
 
 | Time | Try this |
 | --- | --- |
-| 0:00 | On Home, choose **Speak your complaint** then **???? ??? ???? ????**. Hear the question with an Urdu voice, choose Water by voice or photo, and use a fictional sample if recognition is unavailable. Review the answer and say yes or select the confirmation button. |
+| 0:00 | On Home, choose **Speak your complaint** then **اردو میں شروع کریں**. Hear the question with an Urdu voice, choose Water by voice or photo, and use a fictional sample if recognition is unavailable. Review the answer and say yes or select the confirmation button. |
 | 0:35 | Copy the tracking ID from the receipt. In **Department**, select Water, open the ticket, acknowledge it, and add a fictional reply. Choose **Mark action taken**. In **Track**, confirm resolution or reopen the ticket. |
 | 1:10 | Open `AWZ-DEMO-02` in **Authority** and leave a fictional directive. Open the citizen view, check the timeline, and generate the escalation slip. Try copying it or saving it as a PDF. |
 | 1:45 | Open **Accessibility settings** and try Aasaan mode, 150% text or high contrast. In the standard form, the Safety category files an anonymous generic ticket and provides **Quick exit**. |
@@ -42,26 +42,26 @@ Chrome checks covered keyboard focus, 320 px Urdu and English layouts at 150%, b
 
 ### Shared Wi-Fi demo
 
-Run `python submissions/ciphers-awaaz/server.py --host 0.0.0.0 --port 8000` and open `http://<laptop-LAN-address>:8000/` on the phone and laptop. Both must join the same trusted Wi-Fi. Use fictional data only. The server uses standard-library HTTP, JSON, Server-Sent Events, and a local data file outside the public app. Use `--data` to choose an alternate data file. The static command above needs no API and falls back to browser storage and same-origin tab synchronization. For microphone access on a browser that blocks it over plain HTTP on a LAN address, use the laptop?s localhost URL or use the photo, text, and sample controls on the phone.
+Run `python submissions/ciphers-awaaz/server.py --host 0.0.0.0 --port 8000` and open `http://<laptop-LAN-address>:8000/` on the phone and laptop. Both must join the same trusted Wi-Fi. Use fictional data only. The server uses standard-library HTTP, JSON, Server-Sent Events, and a local data file outside the public app. Use `--data` to choose an alternate data file. The static command above needs no API and falls back to browser storage and same-origin tab synchronization. For microphone access on a browser that blocks it over plain HTTP on a LAN address, use the laptop’s localhost URL or use the photo, text, and sample controls on the phone.
 
-On the second device, open **Login ? Department officer** and select the filed complaint. Acknowledge it, add a reply, and mark action taken. Watch the citizen tracker update. Simulate overdue, open **Higher Authority**, and add a directive. The tracker shows it in the audit timeline. The two workbenches can filter and export CSV.
+On the second device, open **Login → Department officer** and select the filed complaint. Acknowledge it, add a reply, and mark action taken. Watch the citizen tracker update. Simulate overdue, open **Higher Authority**, and add a directive. The tracker shows it in the audit timeline. The two workbenches can filter and export CSV.
 
 ## Credits
 
-Built with native HTML, CSS, JavaScript, browser speech APIs, Noto Naskh Arabic and system fonts, and original inline SVG icons. OpenAI Codex assisted with planning, implementation, documentation, and automated local checks.
+Team Ciphers built Awaaz with native HTML, CSS, JavaScript, browser speech APIs, Noto Naskh Arabic and system fonts, and original inline SVG icons. OpenAI Codex assisted with planning, implementation, documentation, and automated local checks.
 
 
 The following photographs are locally cropped and compressed to WebP under the [Pexels license](https://www.pexels.com/license/). Depicted places and people illustrate use cases.
 
 | Placement | Photograph |
 | --- | --- |
-| Home | [Lahore street vendors by Ahmar Graphy](https://www.pexels.com/photo/32871300/) |
+| Home | [Woman on the phone by Antoni Shkraba](https://images.pexels.com/photos/5206291/pexels-photo-5206291.jpeg?auto=compress&cs=tinysrgb&w=1200) |
 | Water | [Handpump in Pakistan by Anzal Memon](https://www.pexels.com/photo/40672902/) |
 | Electricity | [Electricity pylons by Amit Mehra](https://www.pexels.com/photo/20724134/) |
 | Hospital | [Hospital hallway by RDNE Stock project](https://www.pexels.com/photo/6129141/) |
 | Sanitation | [Garbage bins by Yori H](https://www.pexels.com/photo/19775307/) |
 | Safety | [Lit street light by Mathilde Langevin](https://www.pexels.com/photo/11843337/) |
-| How it works | [Woman on the phone by Antoni Shkraba](https://www.pexels.com/photo/5206291/) |
-| Help | [Walking in Lahore by Shazaf Zafar](https://www.pexels.com/photo/9255443/) |
+| How it works | [Using a smartphone, Pexels photo 5082579](https://images.pexels.com/photos/5082579/pexels-photo-5082579.jpeg?auto=compress&cs=tinysrgb&w=900) |
+| Accessibility help | [Walking in Lahore by Shazaf Zafar](https://www.pexels.com/photo/9255443/) |
 
 The self-hosted Arabic subset of Noto Naskh Arabic uses the [SIL Open Font License](app/assets/OFL-Noto-Naskh-Arabic.txt).

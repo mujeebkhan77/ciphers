@@ -56,6 +56,7 @@
 </header>
 
   <main class="container" id="main" tabindex="-1">
+    <p class="sync-status" id="sync-status" role="status"></p>
 <div data-page="home">
   <section class="front-hero" aria-labelledby="welcome">
     <div class="front-copy">
@@ -66,11 +67,10 @@
         <a class="site-button main-cta" href="#guided"><span data-text="speakHome">Speak your complaint</span> <span aria-hidden="true">↗</span></a>
         <a class="site-link" href="#track" data-text="trackHome">Track a complaint</a>
       </div>
-      <p data-text="demoDisclosure">A local demo. Departments and deadlines are simulated.</p>
+      <p data-text="demoDisclosure">Departments and deadlines are simulated.</p>
     </div>
     <div class="front-image">
-      <img src="assets/hero.webp" width="1240" height="930" fetchpriority="high" loading="eager" alt="">
-      <div class="photo-place" data-text="heroPlace">Lahore, Pakistan</div>
+      <img src="assets/hero.webp" width="1200" height="1200" fetchpriority="high" loading="eager" alt="">
       <div class="speaker-object" aria-hidden="true"><div class="speaker-rings"><i></i><i></i></div><span class="speaker-grille"><i></i></span></div>
     </div>
   </section>
@@ -309,12 +309,25 @@
   <button type="submit" class="desk-button" data-text="saveProfile">Save demo profile</button>
   <p id="profile-status" role="status"></p>
 </form><div class="role-choices"><a class="site-button" href="#file" data-role="file" data-text="roleCitizen">Citizen</a><a class="site-button" href="#department" data-role="department" data-text="roleOfficer">Department officer</a><a class="site-button" href="#authority" data-role="authority" data-text="roleAuthority">Higher Authority</a></div></section>
-<section class="page-shell" data-page="about" hidden><h1 data-text="aboutTitle">Equal access to public services</h1><p data-text="aboutBody">Awaaz gives citizens the same options in Urdu and English. You can speak, type, read, or listen. The citizen decides whether a complaint is resolved.</p><h2 data-text="creditsHeading">Photography and type</h2><p data-text="creditsBody">Photographs from Pexels. Urdu type uses Noto Naskh Arabic, distributed under the SIL Open Font License.</p><ul><li><a href="https://www.pexels.com/photo/32871300/">Ahmar Graphy · Lahore street</a></li><li><a href="https://www.pexels.com/photo/40672902/">Anzal Memon · water</a></li><li><a href="https://www.pexels.com/photo/20724134/">Amit Mehra · electricity</a></li><li><a href="https://www.pexels.com/photo/6129141/">RDNE Stock project · hospital</a></li><li><a href="https://www.pexels.com/photo/19775307/">Yori H · sanitation</a></li><li><a href="https://www.pexels.com/photo/11843337/">Mathilde Langevin · safety</a></li><li><a href="https://www.pexels.com/photo/5206291/">Antoni Shkraba · guide</a></li><li><a href="https://www.pexels.com/photo/9255443/">Shazaf Zafar · help</a></li></ul></section>
+<section class="page-shell" data-page="about" hidden><h1 data-text="aboutTitle">Equal access to public services</h1><p data-text="aboutBody">Awaaz gives citizens the same options in Urdu and English. You can speak, type, read, or listen. The citizen decides whether a complaint is resolved.</p>
+  <div class="access-help">
+    <img src="assets/help.webp" width="700" height="510" loading="lazy" decoding="async" alt="">
+    <div>
+      <h2 data-text="helpHeading">Need a hand?</h2>
+      <p data-text="helpBody">Choose Urdu, make the text larger, or use high contrast. You can type whenever voice is unavailable.</p>
+      <a href="#guided" class="site-button" data-text="guidedStart">Start guided filing</a>
+    </div>
+  </div>
+</section>
   </main>
 <footer class="site-footer">
-  <div class="container">
-    <div class="footer-help"><img src="assets/help.webp" width="700" height="510" loading="lazy" decoding="async" alt=""><div><h2 data-text="helpHeading">Need a hand?</h2><p data-text="helpBody">Choose Urdu, make the text larger, or use high contrast. You can type whenever voice is unavailable.</p><a href="#about" class="site-link" data-text="navAbout">About &amp; accessibility</a></div></div>
-    <div class="footer-bottom"><a href="#home" class="footer-brand">Awaaz | آواز</a><nav><a href="#file" data-nav="file" data-text="navFile">File</a><a href="#track" data-nav="track" data-text="navTrack">Track</a><a href="#about" data-nav="about" data-text="photosBy">Photo credits</a></nav><span>Team Ciphers</span><p class="sync-status" id="sync-status" role="status"></p></div>
+  <div class="container footer-bottom">
+    <a href="#home" class="footer-brand">Awaaz | آواز</a>
+    <nav>
+      <a href="#file" data-nav="file" data-text="file">File a complaint</a>
+      <a href="#track" data-nav="track" data-text="trackHome">Track a complaint</a>
+      <a href="#about" data-nav="about" data-text="navAbout">About &amp; accessibility</a>
+    </nav>
   </div>
 </footer>
 </body>

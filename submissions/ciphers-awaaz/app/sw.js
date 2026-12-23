@@ -1,4 +1,4 @@
-const cacheName = "awaaz-shell-v1";
+const cacheName = "awaaz-shell-v2";
 const shell = [
   "./index.html", "./styles.css", "./design.css", "./app.js", "./attachment.js", "./desk.js",
   "./dictation.js", "./escalation-slip.js", "./filing.js", "./guided.js", "./i18n.js",

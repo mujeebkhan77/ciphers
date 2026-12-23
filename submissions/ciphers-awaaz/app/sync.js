@@ -18,9 +18,9 @@ export function connectTickets(store) {
 
   function render(nextLanguage = language) {
     language = nextLanguage;
-    const key = conflict ? "syncConflict" : mode === "live" ? "syncConnected" : mode === "offline" ? "syncRetry" :
-      navigator.onLine ? "syncLocal" : "offlineLocal";
-    const text = messages[language][key];
+    const key = conflict ? "syncConflict" : mode === "offline" ? "syncRetry" :
+      navigator.onLine ? null : "offlineLocal";
+    const text = key ? messages[language][key] : "";
     if (status.textContent !== text) status.textContent = text;
   }
 

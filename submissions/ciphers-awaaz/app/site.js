@@ -51,6 +51,16 @@ export function createSite(store, monitor, stopDictation) {
     render();
   }
 
+  // An unchanged hash won't fire hashchange when returning from the footer.
+  for (const link of document.querySelectorAll('.site-footer a, a[href="#home"]')) {
+    link.addEventListener("click", event => {
+      if (link.hash !== "#" + current || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      mobile.open = false;
+      document.querySelector("#main").focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    });
+  }
   for (const link of document.querySelectorAll("[data-home-category]")) {
     link.addEventListener("click", () => {
       const category = link.dataset.homeCategory;
