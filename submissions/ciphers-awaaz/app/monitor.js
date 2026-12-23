@@ -90,7 +90,7 @@ export function createMonitor(store) {
       time.textContent = formatter.format(event.at);
       label.textContent = copy[historyLabels[event.type]];
       li.append(label, time);
-      if (event.type === "note") {
+      if (event.note) {
         const note = document.createElement("p");
         note.dir = "auto";
         note.className = "audit-note";

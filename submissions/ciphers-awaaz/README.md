@@ -17,7 +17,7 @@ People can struggle to file a public-service complaint, find the responsible off
 
 ## Our solution
 
-Awaaz is a static browser prototype for filing and tracking complaints. All routing assignments, office names, response times, escalation authorities, and seeded tickets are fictional demo values. Complaints, notes, and preferences are stored locally in the current browser. When storage is blocked, the app keeps tickets for the current page session. The app sends no complaint or escalation to an agency. The browser's speech service may process microphone audio, so use fictional details in the demo.
+Awaaz runs as a static browser prototype or as a shared demo on trusted Wi-Fi. The demo roles have no authentication or private accounts. All routing assignments, office names, response times, escalation authorities, and seeded tickets are fictional demo values. In static mode, tickets stay in the browser and update across tabs. On the LAN server, tickets are shared among devices using that server and stored in its data file. Accessibility preferences stay in the browser. When storage is blocked, the app keeps tickets for the current page session. The app sends no complaint or escalation to an agency. The browser's speech service may process microphone audio, so use fictional details in the demo.
 
 ## Who benefits
 
@@ -31,6 +31,12 @@ The prototype serves Urdu readers, older citizens, people with low vision, peopl
 4. Open the awaiting-confirmation example `AWZ-DEMO-03`, confirm resolution, then reopen it. Add a follow-up note while it is open and reload to verify persistence. **Reset demo data** restores the four fictional examples and keeps user-filed tickets.
 
 Chrome checks covered keyboard activation and focus return, Urdu RTL at 320 px with 150% text and high contrast, blocked storage, clipboard fallback, and slip-only PDF output. Voice selection and the missing-Urdu fallback were exercised with simulated voices. Device playback and live dictation depend on the installed browser speech features.
+
+### Shared Wi-Fi demo
+
+Run `python submissions/ciphers-awaaz/server.py --host 0.0.0.0 --port 8000` and open `http://<laptop-LAN-address>:8000/` on the phone and laptop. Both must join the same trusted Wi-Fi. Use fictional data only. The server uses standard-library HTTP, JSON, Server-Sent Events, and a local data file outside the public app. Use `--data` to choose an alternate data file. The static command above needs no API and falls back to browser storage and same-origin tab synchronization.
+
+On the second device, open **Login ? Department officer** and select the filed complaint. Acknowledge it, add a reply, and mark action taken. Watch the citizen tracker update. Simulate overdue, open **Higher Authority**, and add a directive. The tracker shows it in the audit timeline. The two workbenches can filter and export CSV.
 
 ## Credits
 

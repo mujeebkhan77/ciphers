@@ -67,7 +67,7 @@ export function createDictation({ panel, button, label, status, draft }) {
         const transcript = phrases.filter(Boolean).join(" ");
         if (!transcript) return;
         const separator = draft.value && !/\s$/.test(draft.value) ? " " : "";
-        draft.value = `${draft.value}${separator}${transcript}`;
+        draft.value = `${draft.value}${separator}${transcript}`.slice(0, draft.maxLength > 0 ? draft.maxLength : 3000);
         receivedText = true;
       };
       session.onerror = (event) => {

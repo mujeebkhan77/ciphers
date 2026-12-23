@@ -1,5 +1,5 @@
+import { createDesk } from "./desk.js";
 import { messages } from "./i18n.js";
-import { routes } from "./routing.js";
 import { ticketStatus } from "./tickets.js";
 
 export function createSite(store, monitor, stopDictation) {
@@ -10,7 +10,7 @@ export function createSite(store, monitor, stopDictation) {
   let language = "en";
   let current;
   let requestedFocus;
-  let queueKey;
+  const desks = ["department", "authority"].map(type => createDesk(store, type));
 
   function render() {
     const tickets = store.list();
@@ -20,34 +20,7 @@ export function createSite(store, monitor, stopDictation) {
       const value = String(counts[node.dataset.homeCount]);
       if (node.textContent !== value) node.textContent = value;
     }
-    const key = JSON.stringify([language, tickets.map(ticket => [ticket.id, ticket.category, ticketStatus(ticket)])]);
-    if (key === queueKey) return;
-    queueKey = key;
-    const copy = messages[language];
-    for (const type of ["department", "authority"]) {
-      const target = document.querySelector("#" + type + "-queue");
-      const shown = type === "authority"
-        ? tickets.filter(ticket => ticketStatus(ticket) === "overdue") : tickets;
-      if (!shown.length) {
-        target.textContent = copy.noQueue;
-        continue;
-      }
-      const list = document.createElement("ul");
-      list.className = "queue-list";
-      for (const ticket of shown) {
-        const li = document.createElement("li");
-        const a = document.createElement("a");
-        const id = document.createElement("bdi");
-        id.dir = "ltr";
-        id.textContent = ticket.id;
-        a.href = "#track/" + ticket.id;
-        a.className = "recent-ticket";
-        a.append(id, " ", routes[ticket.category][language].department, " · ", copy[ticketStatus(ticket)]);
-        li.append(a);
-        list.append(li);
-      }
-      target.replaceChildren(list);
-    }
+    for (const desk of desks) desk.render(language);
   }
 
   function route() {
@@ -96,6 +69,17 @@ export function createSite(store, monitor, stopDictation) {
       details.querySelector("summary").focus();
     });
   }
+  const alias = document.querySelector("#demo-alias");
+  const profileStatus = document.querySelector("#profile-status");
+  try { alias.value = sessionStorage.getItem("awaaz.demo-alias") ?? ""; }
+  catch { /* The field remains usable for this page. */ }
+  document.querySelector("#demo-profile").addEventListener("submit", event => {
+    event.preventDefault();
+    alias.value = alias.value.trim();
+    try { sessionStorage.setItem("awaaz.demo-alias", alias.value); }
+    catch { /* Demo profile remains in the current page. */ }
+    profileStatus.textContent = messages[language][alias.value ? "profileSaved" : "profileCleared"];
+  });
   addEventListener("hashchange", route);
   setInterval(render, 1000);
   route();

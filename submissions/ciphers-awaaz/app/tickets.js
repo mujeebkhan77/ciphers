@@ -13,7 +13,8 @@ const demos = [
 export const historyLabels = {
   filed: "eventFiled", routed: "eventRouted", expired: "eventExpired", simulated: "eventSimulated",
   ready: "eventReady", confirmed: "eventConfirmed", reopened: "eventReopened", note: "eventNote",
-  escalated: "eventEscalated"
+  escalated: "eventEscalated", acknowledged: "eventAcknowledged", reply: "eventReply",
+  actionTaken: "eventActionTaken", directive: "eventDirective"
 };
 
 export function effectiveDeadline(ticket) {
@@ -48,18 +49,27 @@ export function ticketStatus(ticket, now = Date.now()) {
   return now > effectiveDeadline(ticket) ? "overdue" : "active";
 }
 
+function demoFixtures(now = Date.now()) {
+  return demos.map(([id, category, status, created, deadline, en, ur]) => normalizeTicket({
+    id, category, status, created: now + created * hour, deadline: now + deadline * hour,
+    description: en, demo: true, demoText: { en, ur }
+  }));
+}
+
 export function createTicketStore() {
   const records = new Map();
   let available = true;
+  const subscribers = new Set();
 
-  function save(input) {
+  function save(input, notify = true, persist = true) {
     const ticket = normalizeTicket(input);
     records.set(ticket.id, ticket);
     try {
-      localStorage.setItem(prefix + ticket.id, JSON.stringify(ticket));
+      if (persist) localStorage.setItem(prefix + ticket.id, JSON.stringify(ticket));
     } catch {
       available = false;
     }
+    if (notify) for (const subscriber of subscribers) subscriber(ticket);
     return available;
   }
 
@@ -84,10 +94,9 @@ export function createTicketStore() {
     available = false;
   }
   function seed(reset = false, now = Date.now()) {
-    for (const [id, category, status, created, deadline, en, ur] of demos) {
-      if (!reset && records.has(id)) continue;
-      save({ id, category, status, created: now + created * hour, deadline: now + deadline * hour,
-        description: en, demo: true, demoText: { en, ur } });
+    for (const ticket of demoFixtures(now)) {
+      if (!reset && records.has(ticket.id)) continue;
+      save(ticket);
     }
     if (available) {
       try { localStorage.setItem(seedKey, "1"); }
@@ -121,6 +130,15 @@ export function createTicketStore() {
       updated = change(ticket, "reopened", now, { status: "submitted", simulatedDeadline: undefined });
     } else if (action === "escalated" && status === "overdue") {
       updated = change(ticket, "escalated", now);
+    } else if ((status === "active" || status === "overdue") && action === "acknowledged" &&
+        !ticket.history.some(event => event.type === "acknowledged")) {
+      updated = change(ticket, action, now);
+    } else if ((status === "active" || status === "overdue") && action === "reply" && note?.trim()) {
+      updated = change(ticket, action, now, {}, note.trim().slice(0, 240));
+    } else if ((status === "active" || status === "overdue") && action === "actionTaken") {
+      updated = change(ticket, action, now, { status: "pending" });
+    } else if (status === "overdue" && action === "directive" && note?.trim()) {
+      updated = change(ticket, action, now, {}, note.trim().slice(0, 240));
     } else if (action === "note" && status !== "resolved" && note?.trim()) {
       updated = change(ticket, "note", now, {}, note.trim().slice(0, 240));
     }
@@ -132,6 +150,15 @@ export function createTicketStore() {
 
   return {
     save,
+    demoFixtures,
+    subscribe(listener) { subscribers.add(listener); },
+    receive(ticket, persist) {
+      if (!ticket || !/^AWZ-[A-Z0-9-]+$/.test(ticket.id) || !Object.hasOwn(routes, ticket.category) ||
+          !Number.isFinite(ticket.deadline) || !Number.isFinite(ticket.created)) return;
+      const existing = records.get(ticket.id);
+      if (existing && JSON.stringify(existing) === JSON.stringify(ticket)) return;
+      save(ticket, false, persist);
+    },
     act,
     recordExpiries,
     resetDemo: () => seed(true),

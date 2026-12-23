@@ -147,9 +147,9 @@
             <p class="voice-privacy" id="voice-privacy" data-text="voicePrivacy">If you use the microphone, your browser may send audio to its speech service. Use fictional details for this demo.</p>
             <p class="voice-status" id="voice-status" role="status"></p>
           </div>
-          <textarea id="complaint" rows="5" dir="auto" aria-describedby="draft-note validation"></textarea>
+          <textarea id="complaint" rows="5" maxlength="3000" dir="auto" aria-describedby="draft-note validation"></textarea>
           <label for="area" data-text="area">Area or neighborhood (optional)</label>
-          <input id="area" type="text" dir="auto" autocomplete="off">
+          <input id="area" type="text" maxlength="150" dir="auto" autocomplete="off">
           <p id="draft-note" class="draft-note" data-text="draftNote">This draft stays on this page and is not sent to an office.</p>
           <p class="validation" id="validation" role="status"></p>
           <button type="submit" class="primary" data-text="submit">Submit Complaint</button>
@@ -251,13 +251,18 @@
     </section>
 <section class="page-shell" data-page="department" hidden><h1 data-text="departmentTitle">Department desk</h1><p data-text="departmentIntro">See complaints routed to a simulated department.</p><div id="department-tools"></div><div id="department-queue"></div></section>
 <section class="page-shell" data-page="authority" hidden><h1 data-text="authorityTitle">Higher Authority</h1><p data-text="authorityIntro">Review overdue complaints and open their escalation slips.</p><div id="authority-tools"></div><div id="authority-queue"></div></section>
-<section class="page-shell login-page" data-page="login" hidden><h1 data-text="loginTitle">Choose a demo role</h1><p data-text="loginIntro">Open the citizen, department, or authority view. No account is needed.</p><div class="role-choices"><a class="site-button" href="#file" data-role="file" data-text="roleCitizen">Citizen</a><a class="site-button" href="#department" data-role="department" data-text="roleOfficer">Department officer</a><a class="site-button" href="#authority" data-role="authority" data-text="roleAuthority">Higher Authority</a></div></section>
+<section class="page-shell login-page" data-page="login" hidden><h1 data-text="loginTitle">Choose a demo role</h1><p data-text="loginIntro">Open the citizen, department, or authority view. No account is needed.</p><p data-text="demoAccess"></p><form id="demo-profile" class="demo-profile">
+  <label for="demo-alias" data-text="demoNickname">Fictional nickname (optional)</label>
+  <input id="demo-alias" maxlength="24" autocomplete="off">
+  <button type="submit" class="desk-button" data-text="saveProfile">Save demo profile</button>
+  <p id="profile-status" role="status"></p>
+</form><div class="role-choices"><a class="site-button" href="#file" data-role="file" data-text="roleCitizen">Citizen</a><a class="site-button" href="#department" data-role="department" data-text="roleOfficer">Department officer</a><a class="site-button" href="#authority" data-role="authority" data-text="roleAuthority">Higher Authority</a></div></section>
 <section class="page-shell" data-page="about" hidden><h1 data-text="aboutTitle">Equal access to public services</h1><p data-text="aboutBody">Awaaz gives citizens the same options in Urdu and English. You can speak, type, read, or listen. The citizen decides whether a complaint is resolved.</p><h2 data-text="creditsHeading">Photography and type</h2><p data-text="creditsBody">Photographs from Pexels. Urdu type uses Noto Naskh Arabic, distributed under the SIL Open Font License.</p><ul><li><a href="https://www.pexels.com/photo/32871300/">Ahmar Graphy · Lahore street</a></li><li><a href="https://www.pexels.com/photo/40672902/">Anzal Memon · water</a></li><li><a href="https://www.pexels.com/photo/20724134/">Amit Mehra · electricity</a></li><li><a href="https://www.pexels.com/photo/6129141/">RDNE Stock project · hospital</a></li><li><a href="https://www.pexels.com/photo/19775307/">Yori H · sanitation</a></li><li><a href="https://www.pexels.com/photo/11843337/">Mathilde Langevin · safety</a></li><li><a href="https://www.pexels.com/photo/5206291/">Antoni Shkraba · guide</a></li><li><a href="https://www.pexels.com/photo/9255443/">Shazaf Zafar · help</a></li></ul></section>
   </main>
 <footer class="site-footer">
   <div class="container">
     <div class="footer-help"><img src="assets/help.webp" width="700" height="510" loading="lazy" decoding="async" alt=""><div><h2 data-text="helpHeading">Need a hand?</h2><p data-text="helpBody">Choose Urdu, make the text larger, or use high contrast. You can type whenever voice is unavailable.</p><a href="#about" class="site-link" data-text="navAbout">About &amp; accessibility</a></div></div>
-    <div class="footer-bottom"><a href="#home" class="footer-brand">Awaaz | آواز</a><nav><a href="#file" data-nav="file" data-text="navFile">File</a><a href="#track" data-nav="track" data-text="navTrack">Track</a><a href="#about" data-nav="about" data-text="photosBy">Photo credits</a></nav><span>Team Ciphers</span></div>
+    <div class="footer-bottom"><a href="#home" class="footer-brand">Awaaz | آواز</a><nav><a href="#file" data-nav="file" data-text="navFile">File</a><a href="#track" data-nav="track" data-text="navTrack">Track</a><a href="#about" data-nav="about" data-text="photosBy">Photo credits</a></nav><span>Team Ciphers</span><p class="sync-status" id="sync-status" role="status"></p></div>
   </div>
 </footer>
 </body>

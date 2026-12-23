@@ -130,3 +130,16 @@ main.container { max-inline-size: 72rem; }
 body { min-block-size: 100vh; display: flex; flex-direction: column; }
 main { flex: 1; }
 @media print { body { display: block; min-block-size: 0; } }
+
+.desk-button { font: inherit; border: 1px solid var(--control-border); background: var(--surface); color: var(--accent);
+  padding: .45rem .75rem; border-radius: .55rem; min-height: 48px; font-weight: 700; cursor: pointer; text-align: start; }
+.desk-chart { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,8rem),1fr)); gap: .55rem; margin-block: .8rem; padding: .7rem; border: 1px solid var(--border); border-radius: .65rem; background: var(--surface); }
+.desk-chart strong { grid-column: 1/-1; }
+.desk-chart label { display: grid; gap: .2rem; font-size: .88rem; }
+.desk-chart meter { inline-size: 100%; }
+.desk-detail { display: grid; gap: .45rem; padding: .8rem; background: var(--tint); border-radius: .55rem; overflow-wrap: anywhere; }
+.desk-detail label { display: grid; gap: .2rem; }
+.desk-detail textarea { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--control-border); border-radius: .45rem; width: 100%; padding: .4rem; }
+.demo-profile { display: grid; gap: .35rem; justify-items: start; margin-block: .8rem; }
+.demo-profile input { min-height: 48px; max-inline-size: 100%; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--control-border); border-radius: .5rem; padding: .3rem .55rem; }
+.sync-status { margin-block-start: .55rem; font-size: .85rem; color: var(--muted); }

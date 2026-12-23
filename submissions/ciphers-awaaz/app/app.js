@@ -1,3 +1,4 @@
+import { connectTickets } from "./sync.js";
 import { createSite } from "./site.js";
 import { createTicketStore } from "./tickets.js";
 import { createMonitor } from "./monitor.js";
@@ -33,6 +34,7 @@ const dictation = createDictation({
 let { preferences, storageAvailable } = loadPreferences();
 
 const tickets = createTicketStore();
+const sync = connectTickets(tickets);
 const monitor = createMonitor(tickets);
 const filing = createFiling(
   () => router.select(undefined, preferences.language, messages[preferences.language]),
@@ -76,6 +78,7 @@ function renderPreferences() {
 
   for (const theme of themes) theme.checked = theme.value === preferences.theme;
   site.render(preferences.language);
+  sync.render(preferences.language);
 
   filing.render(preferences.language);
   monitor.render(preferences.language);
