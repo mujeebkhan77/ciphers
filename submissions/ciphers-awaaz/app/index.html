@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#edf3ef">
+  <title>Awaaz | Citizen portal</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-text="skip">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span>
+          <span class="brand-name" data-text="brand">Awaaz</span>
+          <span class="brand-caption" data-text="portal">Citizen portal</span>
+        </span>
+      </div>
+      <a class="header-link" href="#preferences" data-text="preferences">Accessibility settings</a>
+    </div>
+  </header>
+
+  <main class="container" id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="welcome">
+      <div class="hero-copy">
+        <h1 id="welcome" data-text="welcome">A voice for every citizen.</h1>
+        <p data-text="intro">Awaaz is a bilingual public-service complaint portal designed for equal access.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-outer"></div>
+        <div class="orbit orbit-middle"></div>
+        <div class="orbit orbit-inner"></div>
+        <div class="signal wave"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <section class="panel settings" id="preferences" tabindex="-1" aria-labelledby="settings-title">
+        <h2 id="settings-title" data-text="preferences">Accessibility settings</h2>
+        <p class="section-intro" data-text="settingsIntro">Make Awaaz easier to read and use.</p>
+        <noscript><p>Enable JavaScript to change accessibility settings.</p></noscript>
+
+        <fieldset class="setting-row">
+          <legend data-text="language">Language</legend>
+          <div class="choices" dir="ltr">
+            <label><input type="radio" name="language" value="en" checked><span lang="en">English</span></label>
+            <label><input type="radio" name="language" value="ur"><span lang="ur" dir="rtl">اردو</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="setting-row">
+          <legend data-text="textSize">Text size</legend>
+          <div class="text-scale">
+            <div class="choices" dir="ltr">
+              <button id="smaller-text" type="button"><span aria-hidden="true">A−</span><span class="sr-only" data-text="small">Decrease text size</span></button>
+              <button id="normal-text" type="button"><span aria-hidden="true">A</span><span class="sr-only" data-text="normal">Reset text size</span></button>
+              <button id="larger-text" type="button"><span aria-hidden="true">A+</span><span class="sr-only" data-text="large">Increase text size</span></button>
+            </div>
+            <output id="text-scale" class="scale-value" aria-live="polite" aria-atomic="true"><span class="sr-only" data-text="currentSize">Current text size </span><bdi>100%</bdi></output>
+          </div>
+        </fieldset>
+
+        <div class="contrast-row">
+          <button class="contrast-toggle" type="button" aria-pressed="false">
+            <span data-text="contrast">High contrast</span>
+            <span class="toggle-state" aria-hidden="true">Off</span>
+          </button>
+        </div>
+        <p id="storage-status" class="storage-status" role="status"></p>
+      </section>
+
+      <aside class="panel preview" aria-labelledby="preview-title">
+        <h2 id="preview-title" data-text="preview">Portal preview</h2>
+        <p class="section-intro" id="preview-note" data-text="previewIntro">Complaint services are unavailable in this preview.</p>
+        <ul class="preview-list">
+          <li>
+            <article class="preview-card" tabindex="0" aria-labelledby="file-title" aria-describedby="file-note preview-note">
+              <span class="preview-icon document-icon" aria-hidden="true"></span>
+              <div>
+                <h3 id="file-title" data-text="file">File a complaint</h3>
+                <p id="file-note" data-text="fileDescription">Tell us about a public-service issue.</p>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="preview-card" tabindex="0" aria-labelledby="track-title" aria-describedby="track-note preview-note">
+              <span class="preview-icon tracking-icon" aria-hidden="true"></span>
+              <div>
+                <h3 id="track-title" data-text="track">Track a complaint</h3>
+                <p id="track-note" data-text="trackDescription">Check the status of a complaint you filed.</p>
+              </div>
+            </article>
+          </li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>

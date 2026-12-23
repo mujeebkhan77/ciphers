@@ -1,16 +1,10 @@
-# Do not write people's names, phone numbers or emails here.
-
-team_name: WRITE HERE           # for example Coders
-problem: 0                      # problem number, 1 to 8
-principle: WRITE HERE           # Quaid's principle, for example Discipline
-live_url:                       # your website link, if you have one. If not, leave it empty
-
-# Only list features that work. Aim for 4 to 7.
+team_name: Ciphers
+problem: 2
+principle: Equal rights for every citizen, whatever their faith, gender or ability
+live_url:
 features:
-  - WRITE HERE
-  - WRITE HERE
-  - WRITE HERE
-  - WRITE HERE
-
-# Tools you used and what for, or "none"
-ai_tools: WRITE HERE
+  - English and Urdu interface with right-to-left layout
+  - Adjustable text size from 80% to 150% with saved preferences
+  - High-contrast mode with saved preferences
+  - Responsive portal preview with keyboard-accessible controls
+ai_tools: OpenAI Codex for planning, implementation, documentation, and local checks
