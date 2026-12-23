@@ -1,3 +1,5 @@
+import { createTicketStore } from "./tickets.js";
+import { createMonitor } from "./monitor.js";
 import { createFiling } from "./filing.js";
 import { messages } from "./i18n.js";
 import { createRoutePreview } from "./routing.js";
@@ -30,9 +32,13 @@ const dictation = createDictation({
 });
 let { preferences, storageAvailable } = loadPreferences();
 
+const tickets = createTicketStore();
+const monitor = createMonitor(tickets);
 const filing = createFiling(
   () => router.select(undefined, preferences.language, messages[preferences.language]),
-  () => dictation.reset()
+  () => dictation.reset(),
+  tickets,
+  () => monitor.refresh()
 );
 
 function renderPreferences() {
@@ -69,6 +75,7 @@ function renderPreferences() {
   contrastState.textContent = preferences.contrast ? copy.on : copy.off;
 
   filing.render(preferences.language);
+  monitor.render(preferences.language);
   router.render(preferences.language, copy);
   dictation.render(preferences.language, copy);
 

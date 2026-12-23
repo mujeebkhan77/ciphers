@@ -10,4 +10,6 @@ features:
   - Bilingual demo department routing with response times and escalation authorities
   - Editable complaint drafting with browser dictation, sample phrases, and manual entry
   - Local ticket filing with tracking IDs, deadline receipts, copy and read-aloud controls, and saved tickets
-ai_tools: OpenAI Codex for planning, implementation, documentation, and local checks
+  - Tracking lookup, instant filters, live deadlines, and status-aware Urdu and English read-aloud
+  - Citizen confirmation and reopening, timestamped activity and notes, and fictional demo controls
+ai_tools: OpenAI Codex for planning, implementation, documentation, and browser checks for filing, tracking, citizen actions, and speech

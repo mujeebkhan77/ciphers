@@ -19,7 +19,7 @@
           <span class="brand-caption" data-text="portal">Citizen portal</span>
         </span>
       </div>
-      <a class="header-link" href="#preferences" data-text="preferences">Accessibility settings</a>
+      <nav class="header-nav"><a class="header-link" href="#filing" data-text="file">File a complaint</a><a class="header-link" href="#tracking" data-text="monitor">Track &amp; monitor</a><a class="header-link" href="#preferences" data-text="preferences">Accessibility settings</a></nav>
     </div>
   </header>
 
@@ -38,7 +38,7 @@
     </section>
 
     <div class="workspace">
-      <section class="panel filing" aria-labelledby="filing-title">
+      <section class="panel filing" id="filing" aria-labelledby="filing-title">
         <h2 id="filing-title" data-text="file">File a complaint</h2>
         <p class="section-intro" data-text="filingIntro">Choose a category to see its demo route, then write or dictate your draft.</p>
         <ol class="steps"><li><span data-text="step1">Choose issue</span></li><li><span data-text="step2">Speak or type</span></li><li><span data-text="step3">Submitted & tracking ID issued</span></li></ol>
@@ -122,7 +122,6 @@
           <div class="receipt-actions"><button type="button" id="another" class="primary" data-text="again">File another complaint</button></div>
           <p id="receipt-status" role="status"></p>
         </section>
-        <section class="ticket-strip" aria-labelledby="saved-heading"><h3 id="saved-heading" data-text="saved">Submitted tickets</h3><p id="empty-tickets" data-text="none"></p><ul id="ticket-list"></ul></section>
       </section>
       <div class="sidebar">
         <section class="panel settings" id="preferences" tabindex="-1" aria-labelledby="settings-title">
@@ -162,6 +161,60 @@
 
       </div>
     </div>
+    <section class="panel monitor" id="tracking" aria-labelledby="tracking-title">
+      <h2 id="tracking-title" data-text="monitor">Track &amp; monitor</h2>
+      <form id="tracking-form" class="tracking-search">
+        <label for="tracking-id" data-text="findTicket">Find a ticket by its tracking ID</label>
+        <div class="tracking-search-row"><input id="tracking-id" dir="ltr" autocomplete="off" spellcheck="false" aria-describedby="lookup-hint tracking-error"><button type="submit" data-text="search">Search</button></div>
+        <p id="lookup-hint"><span data-text="lookupNote">Choose a saved ticket or try this demo ID</span> <bdi dir="ltr">AWZ-DEMO-01</bdi></p>
+        <p id="tracking-error" role="status"></p>
+      </form>
+      <p id="monitor-storage" data-text="monitorStorage" hidden></p>
+      <dl class="monitor-stats"><div><dt data-text="total">Total</dt><dd id="count-total">0</dd></div><div><dt data-text="active">Active</dt><dd id="count-active">0</dd></div><div><dt data-text="overdue">Overdue</dt><dd id="count-overdue">0</dd></div><div><dt data-text="resolved">Resolved</dt><dd id="count-resolved">0</dd></div></dl>
+      <p id="tracking-transition" class="sr-only" role="status"></p>
+      <article id="tracking-card" class="tracking-card" aria-labelledby="tracked-category tracked-id" tabindex="-1" hidden>
+        <div class="tracked-heading"><span id="tracked-icon" aria-hidden="true"></span><h3 id="tracked-category"></h3><bdi id="tracked-id" dir="ltr"></bdi><span id="tracked-badge" class="ticket-badge"></span></div>
+        <p id="tracked-demo" data-text="fictional"></p>
+        <ol class="steps" id="tracking-steps"><li data-text="filed">Filed</li><li data-text="routedStep">Routed</li><li>Pending</li><li data-text="confirmedStep">Citizen confirmed</li></ol>
+        <p data-text="demoReceipt">Demo department, office and response deadline</p>
+        <dl class="tracking-details"><div><dt data-text="department">department</dt><dd id="tracked-department"></dd></div><div><dt data-text="office">office</dt><dd id="tracked-office"></dd></div><div><dt data-text="escalation">escalation</dt><dd id="tracked-authority"></dd></div><div><dt data-text="createdAt">createdAt</dt><dd id="tracked-created" dir="ltr"></dd></div><div><dt data-text="deadline">deadline</dt><dd id="tracked-deadline" dir="ltr"></dd></div></dl>
+        <h4 data-text="complaint">Complaint</h4><p id="tracked-complaint" dir="auto"></p>
+        <p id="tracking-clock"><span data-text="countdownLabel">Time left</span> <bdi id="tracking-countdown" dir="ltr"></bdi></p>
+        <p id="simulation-note" data-text="simulation" hidden></p>
+        <div class="ticket-actions">
+          <button type="button" id="simulate-overdue" data-text="simulate">Simulate overdue (demo)</button>
+          <button type="button" id="mark-ready" data-text="readyAction">Mark ready for citizen check (demo)</button>
+          <button type="button" id="confirm-resolved" data-text="confirmAction">Confirm resolved</button>
+          <button type="button" id="reopen-ticket"><span id="reopen-label">Reopen complaint</span></button>
+          <details id="escalation-preview"><summary data-text="escalatePreview">Escalate to Higher Authority</summary><p id="preview-authority"></p><p data-text="escalateNote">Preview only. This browser does not send an escalation.</p></details>
+        </div>
+        <section aria-labelledby="timeline-heading">
+          <h4 id="timeline-heading" data-text="timeline">Activity timeline</h4><ol id="ticket-history"></ol>
+        </section>
+        <form id="note-form">
+          <label for="note-text" data-text="noteLabel">Follow-up note (up to 240 characters)</label>
+          <textarea id="note-text" rows="2" maxlength="240" dir="auto" aria-describedby="note-error"></textarea>
+          <button type="submit" data-text="saveNote">Add note</button><p id="note-error" role="status"></p>
+        </form>
+        <h4 data-text="readStatus">Read status aloud</h4>
+        <div class="receipt-actions"><button type="button" id="status-ur" lang="ur" dir="rtl">اردو میں سنیں</button><button type="button" id="status-en" lang="en" dir="ltr">Listen in English</button></div>
+        <p id="tracking-speech-notice" role="status"></p><p id="tracking-transcript" hidden></p>
+      </article>
+      <section class="ticket-strip" aria-labelledby="saved-heading"><h3 id="saved-heading" data-text="saved">Submitted tickets</h3><div class="ticket-filters">
+  <fieldset><legend data-text="searchStatus">Filter by status</legend><div class="filter-chips">
+    <button type="button" data-filter="all" aria-pressed="true"><span data-text="allTickets">All</span> <bdi dir="ltr" data-filter-count="all">0</bdi></button>
+    <button type="button" data-filter="active" aria-pressed="false"><span data-text="active">active</span> <bdi dir="ltr" data-filter-count="active">0</bdi></button>
+    <button type="button" data-filter="overdue" aria-pressed="false"><span data-text="overdue">overdue</span> <bdi dir="ltr" data-filter-count="overdue">0</bdi></button>
+    <button type="button" data-filter="pending" aria-pressed="false"><span data-text="pending">pending</span> <bdi dir="ltr" data-filter-count="pending">0</bdi></button>
+    <button type="button" data-filter="resolved" aria-pressed="false"><span data-text="resolved">resolved</span> <bdi dir="ltr" data-filter-count="resolved">0</bdi></button>
+  </div></fieldset>
+  <div class="filter-fields">
+    <label><span data-text="searchCategory">Filter by category</span><select id="ticket-category"><option value="" data-text="allCategories">All categories</option><option value="water" data-text="water">water</option><option value="electricity" data-text="electricity">electricity</option><option value="hospital" data-text="hospital">hospital</option><option value="sanitation" data-text="sanitation">sanitation</option><option value="safety" data-text="safety">safety</option></select></label>
+    <label><span data-text="filterSearch">Search tickets by ID, complaint, area, or department</span><input id="ticket-search" type="search" dir="auto" autocomplete="off"></label>
+  </div>
+</div><p id="empty-tickets" data-text="none"></p><ul id="ticket-list"></ul></section>
+      <details class="tracking-settings"><summary data-text="trackingSettings">Tracking settings</summary><p data-text="resetHint">Restores only the four fictional tickets.</p><button type="button" id="reset-demo" data-text="resetDemo">Reset demo data</button><p id="reset-feedback" role="status"></p></details>
+    </section>
   </main>
 </body>
 </html>

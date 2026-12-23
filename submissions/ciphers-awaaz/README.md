@@ -27,6 +27,10 @@ The design supports Urdu readers, older citizens, people with low vision, and pe
 
 7. Select a sample phrase, edit the text, and submit. Check the receipt, copy the ID, try read-aloud, and reload to see the saved ticket. Read-aloud requires a matching device voice.
 
+8. Open **Track & monitor** and find a fictional example by ID, status, department, or complaint text. Try the combined filters and read the selected status in Urdu or English.
+9. On an active example, use **Mark ready for citizen check**, then **Confirm resolved** or **Reopen complaint**. Add a follow-up note while the ticket is open and check the timestamped timeline. Try **Simulate overdue** on another active example and open the Higher Authority preview. Simulation keeps the original deadline on record. Reopening uses that original deadline to determine the status.
+10. Under **Tracking settings**, choose **Reset demo data** to restore the four fictional examples. Your own submissions stay saved. The Higher Authority preview shows the escalation destination and does not send a complaint.
+
 ## Credits
 
 The design uses native HTML, CSS, JavaScript, and system fonts. The interface uses original inline SVG icons and a CSS listening animation. OpenAI Codex assisted with planning, implementation, and local checks.

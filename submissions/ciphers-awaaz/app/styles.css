@@ -564,3 +564,70 @@ h2 { font-size: 1.35rem; line-height: 1.4; letter-spacing: -0.025em; }
 #speech-notice:not(:empty) { margin-block: .55rem; font-weight: 650; }
 #speech-transcript { margin-block: .55rem; padding: .6rem .75rem; border-inline-start: 3px solid var(--accent); line-height: 1.85; }
 #receipt :lang(ur) { font-family: "Noto Sans Arabic", "Noto Naskh Arabic", "Urdu Typesetting", Tahoma, sans-serif; }
+
+:root { --border: #DDE7E5; }
+.site-header { position: sticky; inset-block-start: 0; z-index: 5; }
+.site-header .header-inner { min-height: 0; padding-block: .35rem; gap: .15rem .65rem; }
+.header-nav { display: flex; flex-wrap: wrap; gap: 0 .75rem; }
+.header-nav .header-link { min-height: 40px; }
+.skip-link:focus { z-index: 6; }
+#filing, #tracking, #preferences, #tracking-card { scroll-margin-block-start: 9rem; }
+.monitor { margin-block-start: 1rem; }
+.tracking-search { display: grid; grid-template-columns: minmax(0, 1fr); gap: .35rem; margin-block: .85rem; }
+.tracking-search-row, .tracked-heading { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.tracking-search input { flex: 1 1 10rem; min-inline-size: 0; max-inline-size: 100%; }
+.tracking-search input, .tracking-search button, #simulate-overdue, .recent-ticket {
+  font: inherit; color: var(--ink); background: var(--surface); min-height: 48px;
+  border: 1px solid var(--control-border); border-radius: .55rem; padding: .4rem .65rem;
+}
+.tracking-search button, #simulate-overdue { background: var(--accent); color: var(--accent-text); cursor: pointer; }
+#lookup-hint, #monitor-storage { color: var(--muted); font-size: .9rem; }
+#tracking-error:not(:empty) { border-inline-start: 3px solid var(--accent); padding-inline-start: .55rem; }
+.monitor-stats, .tracking-details { display: grid; gap: .5rem; margin-block: .8rem; }
+.monitor-stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 6rem), 1fr)); }
+.monitor-stats div { background: var(--tint); border: 1px solid var(--border); border-radius: .6rem; padding: .55rem .7rem; }
+.monitor-stats dd { margin: 0; font-size: 1.3rem; font-weight: 750; }
+.tracking-card { padding: .85rem; background: var(--tint); border: 1px solid var(--border); border-radius: .65rem; scroll-margin-block-start: 9rem; }
+.tracking-card h4 { margin-block: .65rem .2rem; }
+.tracking-card .steps li { flex-basis: 7rem; }
+.tracking-details { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+.tracking-details dt { font-size: .85rem; color: var(--muted); }
+.tracking-details dd { margin: 0; font-weight: 650; overflow-wrap: anywhere; }
+#tracked-complaint { white-space: pre-wrap; overflow-wrap: anywhere; }
+#tracking-clock { margin-block: .7rem; }
+#tracking-countdown { font-weight: 750; font-variant-numeric: tabular-nums; }
+.recent-ticket { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .65rem; text-align: start; width: 100%; cursor: pointer; overflow-wrap: anywhere; }
+.recent-ticket:hover { background: var(--tint); }
+bdi { unicode-bidi: isolate; overflow-wrap: anywhere; }
+.ticket-badge[data-status="overdue"] { background: #ffe8bc; color: #632a00; border-color: #a95406; }
+:root[data-contrast="high"] .ticket-badge[data-status="overdue"] { background: #000; color: #ffe16b; border-color: #ffe16b; }
+#tracking-transcript:not([hidden]) { padding-inline-start: .55rem; border-inline-start: 3px solid var(--accent); }
+@media (max-width: 34em) { .header-nav .header-link { font-size: .78rem; min-height: 32px; } .header-nav { gap: 0 .55rem; } }
+
+.ticket-actions, .filter-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .55rem; }
+.ticket-actions details { flex-basis: 100%; }
+.ticket-actions summary { cursor: pointer; font-weight: 700; }
+.ticket-actions button, .filter-chips button, #note-form button, #reset-demo {
+  font: inherit; min-height: 48px; max-inline-size: 100%; padding: .4rem .65rem;
+  color: var(--ink); background: var(--surface); border: 1px solid var(--control-border);
+  border-radius: .55rem; cursor: pointer; text-align: start;
+}
+.filter-chips [aria-pressed="true"], #confirm-resolved {
+  background: var(--accent); color: var(--accent-text); border-color: var(--accent);
+}
+.filter-chips bdi { font-weight: 750; margin-inline-start: .2rem; }
+.ticket-filters fieldset { padding: 0; margin: .85rem 0 .45rem; min-inline-size: 0; border: 0; }
+.filter-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .65rem; }
+.filter-fields label, #note-form { display: grid; min-inline-size: 0; gap: .35rem; }
+.filter-fields :is(select,input), #note-text {
+  font: inherit; min-height: 48px; inline-size: 100%; min-inline-size: 0; padding: .35rem .55rem;
+  color: var(--ink); background: var(--surface); border: 1px solid var(--control-border); border-radius: .55rem;
+}
+#note-form button { justify-self: start; }
+#note-text { resize: vertical; }
+#ticket-history { padding-inline-start: 1.35rem; margin-block: .35rem .8rem; }
+#ticket-history li { padding-block: .35rem; border-block-end: 1px solid var(--border); overflow-wrap: anywhere; }
+#ticket-history time { display: block; color: var(--muted); font-size: .85rem; text-align: start; }
+.audit-note { white-space: pre-wrap; }
+.tracking-settings { margin-block-start: 1rem; }
+.tracking-settings summary { cursor: pointer; min-height: 40px; }

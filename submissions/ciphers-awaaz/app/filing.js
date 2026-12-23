@@ -24,27 +24,9 @@ const samples = {
     "نمونہ راستے پر شکایت درج کرنے کے لیے محفوظ جگہ درکار ہے۔"
   ]
 };
-const prefix = "awaaz.ticket.";
 const byId = id => document.getElementById(id);
 
-function loadTickets() {
-  const tickets = [];
-  try {
-    for (let i = 0; i < localStorage.length; i++) {
-      const key = localStorage.key(i);
-      if (!key?.startsWith(prefix)) continue;
-      try {
-        const ticket = JSON.parse(localStorage.getItem(key));
-        if (ticket && key === prefix + ticket.id && Object.hasOwn(routes, ticket.category) &&
-            Number.isFinite(ticket.deadline) && Number.isFinite(ticket.created)) tickets.push(ticket);
-      } catch { /* Skip an unreadable record without affecting other tickets. */ }
-    }
-  } catch { /* In-memory filing is still available. */ }
-  return tickets.sort((a, b) => b.created - a.created);
-}
-
-export function createFiling(resetRoute, stopDictation) {
-  const tickets = loadTickets();
+export function createFiling(resetRoute, stopDictation, store, onTicket) {
   const draft = byId("complaint");
   const area = byId("area");
   const form = byId("filing-form");
@@ -82,23 +64,7 @@ export function createFiling(resetRoute, stopDictation) {
       byId("ticket-storage").hidden = !temporary;
       status.textContent = feedback ? t[feedback] : "";
     }
-    byId("empty-tickets").hidden = tickets.length > 0;
-    const list = byId("ticket-list");
-    list.replaceChildren();
-    for (const ticket of tickets) {
-      const item = document.createElement("li");
-      const id = document.createElement("bdi");
-      id.dir = "ltr";
-      id.textContent = ticket.id;
-      const description = document.createElement("span");
-      description.textContent = t[ticket.category] + " · " + routes[ticket.category][language].department;
-      const badge = document.createElement("span");
-      badge.className = "ticket-badge";
-      badge.textContent = t.submitted;
-      const icon = document.querySelector('[data-category="' + ticket.category + '"] svg').cloneNode(true);
-      item.append(icon, id, description, badge);
-      list.append(item);
-    }
+
   }
 
   byId("sample").addEventListener("click", () => {
@@ -129,10 +95,8 @@ export function createFiling(resetRoute, stopDictation) {
     const id = "AWZ-" + Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("").toUpperCase();
     issued = { id, category, description: draft.value.trim(), area: area.value.trim(), status: "submitted",
       created, deadline: created + routes[category].hours * 3600000 };
-    temporary = false;
-    try { localStorage.setItem(prefix + id, JSON.stringify(issued)); }
-    catch { temporary = true; }
-    tickets.unshift(issued);
+    temporary = !store.save(issued);
+    onTicket();
     render();
     receipt.focus();
   });

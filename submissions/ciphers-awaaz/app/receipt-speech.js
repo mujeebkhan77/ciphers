@@ -1,7 +1,8 @@
+import { trackingScript } from "./tracking-speech.js";
 import { routes } from "./routing.js";
 
 const locales = { ur: "ur-PK", en: "en-US" };
-const urLetters = { A: "اے", B: "بی", C: "سی", D: "ڈی", E: "ای", F: "ایف", W: "ڈبلیو", Z: "زیڈ" };
+const urLetters = { M: "ایم", O: "او", A: "اے", B: "بی", C: "سی", D: "ڈی", E: "ای", F: "ایف", W: "ڈبلیو", Z: "زیڈ" };
 const urDigits = ["صفر", "ایک", "دو", "تین", "چار", "پانچ", "چھ", "سات", "آٹھ", "نو"];
 const notices = {
   ur: {
@@ -67,14 +68,17 @@ export function createReceiptSpeech(notice, transcript) {
 
   return {
     clear,
-    play(ticket, language) {
+    play(ticket, language, status) {
       clear();
       requestedLanguage = language;
       for (const element of [notice, transcript]) {
         element.lang = language;
         element.dir = language === "ur" ? "rtl" : "ltr";
       }
-      const text = spokenConfirmation(ticket, language);
+      const id = ticket.id.replace(/-/g, "").split("").map(char =>
+        language === "ur" ? urLetters[char] ?? urDigits[char] ?? char : char
+      ).join(language === "ur" ? "? " : " ");
+      const text = status ? trackingScript(ticket, language, status, id) : spokenConfirmation(ticket, language);
       transcript.textContent = text;
       transcript.hidden = false;
 
@@ -90,8 +94,8 @@ export function createReceiptSpeech(notice, transcript) {
       speech.voice = voice;
       speech.lang = locales[language];
       speech.rate = 0.9;
-      speech.onerror = () => {
-        if (activeSpeech === speech) report("failed");
+      speech.onerror = event => {
+        if (activeSpeech === speech && !["canceled", "interrupted"].includes(event.error)) report("failed");
       };
       synth.speak(speech);
     }
