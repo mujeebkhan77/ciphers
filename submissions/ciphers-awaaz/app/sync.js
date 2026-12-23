@@ -18,7 +18,8 @@ export function connectTickets(store) {
 
   function render(nextLanguage = language) {
     language = nextLanguage;
-    const key = conflict ? "syncConflict" : mode === "live" ? "syncConnected" : mode === "offline" ? "syncRetry" : "syncLocal";
+    const key = conflict ? "syncConflict" : mode === "live" ? "syncConnected" : mode === "offline" ? "syncRetry" :
+      navigator.onLine ? "syncLocal" : "offlineLocal";
     const text = messages[language][key];
     if (status.textContent !== text) status.textContent = text;
   }
@@ -152,6 +153,8 @@ export function connectTickets(store) {
     setInterval(() => { if (mode === "offline" || !eventSource) reconnect(); }, 4000);
   }
 
+  addEventListener("online", () => render());
+  addEventListener("offline", () => render());
   start();
   return { render };
 }

@@ -58,7 +58,6 @@ export function createSite(store, monitor, stopDictation) {
       document.querySelector(requestedFocus).click();
     });
   }
-  document.querySelector("[data-focus-voice]").addEventListener("click", () => { requestedFocus = "#speak"; });
   for (const details of [mobile, access]) {
     details.addEventListener("toggle", () => {
       if (details.open) (details === mobile ? access : mobile).open = false;
@@ -83,5 +82,8 @@ export function createSite(store, monitor, stopDictation) {
   addEventListener("hashchange", route);
   setInterval(render, 1000);
   route();
-  return { render(nextLanguage) { language = nextLanguage; render(); } };
+  return {
+    render(nextLanguage) { language = nextLanguage; render(); },
+    showReceipt() { requestedFocus = "#receipt"; location.hash = "file"; }
+  };
 }

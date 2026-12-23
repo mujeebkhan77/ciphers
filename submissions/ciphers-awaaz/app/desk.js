@@ -1,3 +1,4 @@
+import { isEvidence } from "./attachment.js";
 import { messages } from "./i18n.js";
 import { routes } from "./routing.js";
 import { ticketStatus } from "./tickets.js";
@@ -131,11 +132,19 @@ export function createDesk(store, type) {
     const panel = document.createElement("div");
     panel.className = "desk-detail";
     const status = ticketStatus(ticket);
-    const description = text("p", ticket.demoText?.[language] ?? ticket.description);
+    const description = text("p", ticket.privateReport ? copy.safeShared : ticket.demoText?.[language] ?? ticket.description);
     description.dir = "auto";
     const track = text("a", copy.deskTicket);
     track.href = "#track/" + ticket.id;
     panel.append(description, track);
+    if (department && !ticket.privateReport && isEvidence(ticket.evidence)) {
+      const photo = document.createElement("img");
+      photo.alt = copy.photoAlt;
+      photo.className = "desk-evidence";
+      photo.src = ticket.evidence;
+      photo.loading = "lazy";
+      panel.append(photo);
+    }
     const label = text("label", copy.deskMessage);
     const field = document.createElement("textarea");
     field.maxLength = 240;
@@ -163,10 +172,13 @@ export function createDesk(store, type) {
     }
     if (department && (status === "active" || status === "overdue")) {
       if (!ticket.history.some(event => event.type === "acknowledged")) action("deskAck", "acknowledged");
-      action("deskReply", "reply", true);
+      if (!ticket.privateReport) action("deskReply", "reply", true);
       action("deskTaken", "actionTaken");
-    } else if (!department && status === "overdue") action("deskDirective", "directive", true);
-    if (actions.childElementCount) panel.append(label, actions);
+    } else if (!department && status === "overdue" && !ticket.privateReport) action("deskDirective", "directive", true);
+    if (actions.childElementCount) {
+      if (!ticket.privateReport) panel.append(label);
+      panel.append(actions);
+    }
     return panel;
   }
 

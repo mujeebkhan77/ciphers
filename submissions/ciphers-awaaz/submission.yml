@@ -3,11 +3,11 @@ problem: 2
 principle: Equal rights for every citizen, whatever their faith, gender or ability
 live_url:
 features:
-  - English and Urdu RTL, adjustable text, three themes, and keyboard-accessible navigation
+  - English and Urdu RTL, adjustable text, three themes, Aasaan mode, and keyboard navigation
   - Photo categories, bilingual routing, and routed department and authority workbenches
-  - Editable complaint drafting with browser dictation, sample phrases, and manual entry
-  - Local ticket filing with tracking IDs, deadline receipts, and bilingual read-aloud
+  - Guided voice filing with read-back and explicit approval, plus samples and manual entry
+  - Local filing with tracking receipts, compressed photo evidence, and anonymous redacted safety reports
   - Tracking, filters, live deadlines, summary charts, CSV exports, and bilingual status playback
   - Citizen confirmation and reopening, officer replies, authority directives, and timestamped history
-  - Printable bilingual escalation slips and optional shared Wi-Fi synchronization with static fallback
+  - Printable bilingual escalation slips, optional shared Wi-Fi sync, and offline static filing
 ai_tools: OpenAI Codex for planning, implementation, documentation, and automated local checks

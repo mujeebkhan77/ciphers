@@ -1,7 +1,6 @@
 """Optional same-Wi-Fi demo server. Serve only fictional data on a trusted LAN."""
 import argparse
 import json
-import math
 import os
 import re
 import tempfile
@@ -20,7 +19,7 @@ MAX_BODY = 700_000
 
 
 def timestamp(value):
-    return type(value) in (int, float) and math.isfinite(value) and 0 <= value <= 253402300799000
+    return type(value) in (int, float) and 0 <= value <= 253402300799000
 
 
 def short_text(value, limit):
@@ -61,7 +60,10 @@ def valid_ticket(ticket):
         return False
     if "privateReport" in ticket and type(ticket["privateReport"]) is not bool:
         return False
-    if ticket.get("privateReport") and ("evidence" in ticket or ticket.get("area")):
+    if ticket.get("privateReport") and (
+        ticket["category"] != "safety" or "evidence" in ticket or ticket.get("area") or
+        ticket["description"] != "Fictional anonymous safety report. Details are withheld."
+    ):
         return False
     if "evidence" in ticket:
         evidence = ticket["evidence"]
@@ -76,6 +78,8 @@ def valid_ticket(ticket):
            not isinstance(event.get("type"), str) or event["type"] not in EVENTS or
            not timestamp(event.get("at")) or not short_text(event.get("note", ""), 240)
            for event in history):
+        return False
+    if ticket.get("privateReport") and any(event.get("note") or event["type"] in ("note", "reply", "directive") for event in history):
         return False
     return history[0]["type"] == "filed" and history[1]["type"] == "routed"
 
@@ -107,6 +111,10 @@ class Store:
 
     def snapshot(self):
         return {"version": self.version, "records": list(self.records.values())}
+
+
+class DemoServer(ThreadingHTTPServer):
+    request_queue_size = 64
 
 
 class Handler(SimpleHTTPRequestHandler):
@@ -180,7 +188,7 @@ class Handler(SimpleHTTPRequestHandler):
             if not 0 < length <= MAX_BODY:
                 return self.json_response(413, {"error": "Invalid request size"})
             payload = json.loads(self.rfile.read(length))
-        except (ValueError, UnicodeError):
+        except (ValueError, UnicodeError, RecursionError):
             return self.json_response(400, {"error": "Malformed JSON"})
         with self.store.changed:
             if path == "/api/bootstrap":
@@ -217,7 +225,7 @@ def main():
     if data.is_relative_to(APP):
         parser.error("Use a data file outside the public app directory.")
     data.parent.mkdir(parents=True, exist_ok=True)
-    with ThreadingHTTPServer((args.host, args.port), partial(Handler, store=Store(data))) as server:
+    with DemoServer((args.host, args.port), partial(Handler, store=Store(data))) as server:
         print(f"Awaaz demo listening on {args.host}:{server.server_port}", flush=True)
         server.serve_forever()
 

@@ -168,7 +168,7 @@ export function createMonitor(store) {
       const fields = {
         id: ticket.id, category: copy[ticket.category], department: route.department, office: route.office,
         authority: route.escalation, created: formatter.format(ticket.created), deadline: formatter.format(deadline),
-        complaint: ticket.demoText?.[language] ?? ticket.description ?? ""
+        complaint: ticket.privateReport ? copy.safeShared : ticket.demoText?.[language] ?? ticket.description ?? ""
       };
       for (const [key, value] of Object.entries(fields)) byId("tracked-" + key).textContent = value;
       byId("tracked-icon").replaceChildren(iconFor(ticket.category));
@@ -179,7 +179,8 @@ export function createMonitor(store) {
       byId("reopen-ticket").hidden = status !== "resolved" && status !== "pending";
       byId("reopen-label").textContent = status === "resolved" ? copy.reopenResolved : copy.reopenAction;
       byId("open-slip").hidden = status !== "overdue";
-      byId("note-form").hidden = status === "resolved";
+      byId("note-form").hidden = status === "resolved" || ticket.privateReport === true;
+      byId("safe-tracking").hidden = !ticket.privateReport;
       paintHistory(ticket, copy, formatter);
       badge(byId("tracked-badge"), status, copy);
       byId("simulate-overdue").hidden = status !== "active";

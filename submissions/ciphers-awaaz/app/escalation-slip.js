@@ -23,7 +23,7 @@ function slipData(ticket, language, generatedAt) {
   const locale = language === "ur" ? "ur-PK" : "en-PK";
   const formatter = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "long" });
   const deadline = effectiveDeadline(ticket);
-  const summary = (ticket.demoText?.[language] ?? ticket.description ?? "").trim().replace(/\s+/g, " ");
+  const summary = (ticket.privateReport ? copy.safeShared : ticket.demoText?.[language] ?? ticket.description ?? "").trim().replace(/\s+/g, " ");
   const excerpt = [...ticket.history].filter(event => Object.hasOwn(historyLabels, event.type) && Number.isFinite(event.at))
     .sort((a, b) => a.at - b.at).slice(-6);
   return {

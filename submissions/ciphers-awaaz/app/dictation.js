@@ -9,7 +9,7 @@ const errors = {
   "no-speech": "noSpeech"
 };
 
-export function createDictation({ panel, button, label, status, draft }) {
+export function createDictation({ panel, button, label, status, draft, onTranscript, idleKey = "speak" }) {
   let language;
   let copy;
   let recognition;
@@ -21,7 +21,7 @@ export function createDictation({ panel, button, label, status, draft }) {
     message = nextMessage;
     panel.dataset.state = state;
     button.setAttribute("aria-disabled", String(state === "finishing"));
-    const buttonText = state === "starting" ? "cancel" : state === "listening" ? "stop" : "speak";
+    const buttonText = state === "starting" ? "cancel" : state === "listening" ? "stop" : idleKey;
     label.textContent = copy[buttonText];
     const announcement = message ? copy[message] : "";
     if (status.textContent !== announcement) status.textContent = announcement;
@@ -52,7 +52,7 @@ export function createDictation({ panel, button, label, status, draft }) {
       session.lang = locales[language];
       session.continuous = false;
       session.interimResults = false;
-      let receivedText = false;
+      let receivedText = "";
 
       session.onstart = () => {
         if (session === recognition) show("listening", "listening");
@@ -67,8 +67,8 @@ export function createDictation({ panel, button, label, status, draft }) {
         const transcript = phrases.filter(Boolean).join(" ");
         if (!transcript) return;
         const separator = draft.value && !/\s$/.test(draft.value) ? " " : "";
-        draft.value = `${draft.value}${separator}${transcript}`.slice(0, draft.maxLength > 0 ? draft.maxLength : 3000);
-        receivedText = true;
+        if (!onTranscript) draft.value = `${draft.value}${separator}${transcript}`.slice(0, draft.maxLength > 0 ? draft.maxLength : 3000);
+        receivedText += (receivedText ? " " : "") + transcript;
       };
       session.onerror = (event) => {
         if (session !== recognition) return;
@@ -79,6 +79,7 @@ export function createDictation({ panel, button, label, status, draft }) {
         if (session !== recognition) return;
         recognition = undefined;
         show("idle", receivedText ? "ready" : "noSpeech");
+        if (receivedText && onTranscript) onTranscript(receivedText);
       };
 
       show("starting", "starting");

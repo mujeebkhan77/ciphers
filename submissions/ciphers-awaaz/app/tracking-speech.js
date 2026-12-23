@@ -1,4 +1,5 @@
 import { routes } from "./routing.js";
+import { messages } from "./i18n.js";
 import { effectiveDeadline } from "./tickets.js";
 
 function timeSpan(ms, lang, roundedUp = false) {
@@ -12,7 +13,7 @@ function timeSpan(ms, lang, roundedUp = false) {
 
 export function trackingScript(ticket, lang, status, id, now = Date.now()) {
   const route = routes[ticket.category][lang];
-  const text = (ticket.demoText?.[lang] ?? ticket.description ?? "").trim().replace(/\s+/g, " ");
+  const text = (ticket.privateReport ? messages[lang].safeShared : ticket.demoText?.[lang] ?? ticket.description ?? "").trim().replace(/\s+/g, " ");
   const shortened = text.length > 155 ? text.slice(0, 156).replace(/\s+\S*$/, "").slice(0, 155) + "…" : text;
   const deadline = effectiveDeadline(ticket);
   const confirmed = ticket.history?.findLast(event => event.type === "confirmed");

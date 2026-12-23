@@ -117,7 +117,7 @@ export function createTicketStore() {
   function act(id, action, note, now = Date.now()) {
     recordExpiries(now);
     const ticket = records.get(id);
-    if (!ticket) return false;
+    if (!ticket || (ticket.privateReport && ["note", "reply", "directive"].includes(action))) return false;
     const status = ticketStatus(ticket, now);
     let updated;
     if (action === "simulate" && status === "active") {

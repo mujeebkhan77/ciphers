@@ -1,8 +1,9 @@
+import { createGuidedFiling } from "./guided.js";
 import { connectTickets } from "./sync.js";
 import { createSite } from "./site.js";
 import { createTicketStore } from "./tickets.js";
 import { createMonitor } from "./monitor.js";
-import { createFiling } from "./filing.js";
+import { complaintSample, createFiling } from "./filing.js";
 import { messages } from "./i18n.js";
 import { createRoutePreview } from "./routing.js";
 import { createDictation } from "./dictation.js";
@@ -16,6 +17,7 @@ const normalText = document.querySelector("#normal-text");
 const largerText = document.querySelector("#larger-text");
 const scaleValue = document.querySelector("#text-scale bdi");
 const themes = document.querySelectorAll('input[name="theme"]');
+const easyToggle = document.querySelector("#easy-toggle");
 const storageStatus = document.querySelector("#storage-status");
 const cards = document.querySelectorAll("[data-category]");
 const router = createRoutePreview({
@@ -45,6 +47,23 @@ const filing = createFiling(
 
 const site = createSite(tickets, monitor, () => dictation.reset());
 
+const guided = createGuidedFiling((category, description) => {
+  if (!document.querySelector("#receipt").hidden) document.querySelector("#another").click();
+  document.querySelector('[data-category="' + category + '"]').click();
+  document.querySelector("#complaint").value = description;
+  document.querySelector("#filing-form").requestSubmit();
+  if (!document.querySelector("#receipt").hidden) site.showReceipt();
+}, complaintSample);
+
+for (const quickExit of document.querySelectorAll("[data-quick-exit]")) {
+  quickExit.addEventListener("click", () => {
+    filing.clearDraft();
+    guided.reset();
+    window.speechSynthesis?.cancel();
+    location.replace("#home");
+  });
+}
+
 function renderPreferences() {
   const copy = messages[preferences.language];
 
@@ -52,6 +71,8 @@ function renderPreferences() {
   root.dir = preferences.language === "ur" ? "rtl" : "ltr";
   root.style.fontSize = `${preferences.scale}%`;
   root.dataset.theme = preferences.theme;
+  root.dataset.easy = String(preferences.easy);
+  easyToggle.setAttribute("aria-pressed", String(preferences.easy));
   root.dataset.contrast = preferences.theme === "high" ? "high" : "standard";
   document.title = copy.title;
 
@@ -81,6 +102,7 @@ function renderPreferences() {
   sync.render(preferences.language);
 
   filing.render(preferences.language);
+  guided.render(preferences.language);
   monitor.render(preferences.language);
   router.render(preferences.language, copy);
   dictation.render(preferences.language, copy);
@@ -114,5 +136,16 @@ largerText.addEventListener("click", () => {
   updatePreference("scale", Math.min(textScale.max, preferences.scale + textScale.step));
 });
 
+easyToggle.addEventListener("click", () => {
+  updatePreference("easy", !preferences.easy);
+  if (preferences.easy) {
+    document.querySelector("#access-menu").open = false;
+    location.hash = "guided";
+  }
+});
 for (const theme of themes) theme.addEventListener("change", () => updatePreference("theme", theme.value));
 renderPreferences();
+
+if ("serviceWorker" in navigator && window.isSecureContext) {
+  navigator.serviceWorker.register("./sw.js").catch(() => { /* The app can still run without a cache. */ });
+}

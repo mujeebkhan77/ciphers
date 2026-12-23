@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#edf3ef">
   <title>Awaaz | Citizen portal</title>
+  <link rel="icon" href="assets/awaaz.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="design.css">
   <script type="module" src="app.js"></script>
@@ -20,7 +21,7 @@
     <nav class="desktop-nav" aria-label="Main"><a href="#home" data-nav="home" data-text="navHome">Home</a><a href="#file" data-nav="file" data-text="navFile">File</a><a href="#track" data-nav="track" data-text="navTrack">Track</a><a href="#department" data-nav="department" data-text="navDepartment">Department</a><a href="#authority" data-nav="authority" data-text="navAuthority">Authority</a><a href="#login" data-nav="login" data-text="navLogin">Login</a></nav>
     <div class="header-tools">
       <details class="mobile-nav" id="mobile-nav"><summary data-text="navMenu">Menu</summary><nav><a href="#home" data-nav="home" data-text="navHome">Home</a><a href="#file" data-nav="file" data-text="navFile">File</a><a href="#track" data-nav="track" data-text="navTrack">Track</a><a href="#department" data-nav="department" data-text="navDepartment">Department</a><a href="#authority" data-nav="authority" data-text="navAuthority">Authority</a><a href="#login" data-nav="login" data-text="navLogin">Login</a></nav></details>
-      <details class="access-menu" id="access-menu"><summary data-text="preferences">Accessibility settings</summary>        <section class="panel settings" id="preferences" tabindex="-1" aria-labelledby="settings-title">
+      <details class="access-menu" id="access-menu"><summary data-text="navAccess">Accessibility</summary>        <section class="panel settings" id="preferences" tabindex="-1" aria-labelledby="settings-title">
           <h2 id="settings-title" data-text="preferences">Accessibility settings</h2>
           <p class="section-intro" data-text="settingsIntro">Make Awaaz easier to read and use.</p>
           <noscript><p>Enable JavaScript to change accessibility settings.</p></noscript>
@@ -46,6 +47,8 @@
           </fieldset>
 
           <fieldset class="setting-row theme-row"><legend data-text="theme">Appearance</legend><div class="choices"><label><input type="radio" name="theme" value="light" checked><span data-text="light">Light</span></label><label><input type="radio" name="theme" value="dark"><span data-text="dark">Dark</span></label><label><input type="radio" name="theme" value="high"><span data-text="contrast">High contrast</span></label></div></fieldset>
+          <button type="button" id="easy-toggle" class="desk-button" aria-pressed="false" aria-describedby="easy-hint" data-text="easyMode">Aasaan mode</button>
+          <p id="easy-hint" class="sync-status" data-text="easyHint">Larger buttons and one question at a time.</p>
           <p id="storage-status" class="storage-status" role="status"></p>
         </section></details>
     </div>
@@ -60,7 +63,7 @@
       <h1 id="welcome" data-text="heroTitle">Your voice. Your right to be heard.</h1>
       <p class="front-description" data-text="heroBody">Report a public-service issue in Urdu or English. Track the response and have the final say on whether it’s resolved.</p>
       <div class="front-actions">
-        <a class="site-button main-cta" href="#file" data-focus-voice><span data-text="speakHome">Speak your complaint</span> <span aria-hidden="true">↗</span></a>
+        <a class="site-button main-cta" href="#guided"><span data-text="speakHome">Speak your complaint</span> <span aria-hidden="true">↗</span></a>
         <a class="site-link" href="#track" data-text="trackHome">Track a complaint</a>
       </div>
       <p data-text="demoDisclosure">A local demo. Departments and deadlines are simulated.</p>
@@ -134,9 +137,10 @@
         </section>
 
         <div id="samples" hidden><p data-text="sample">Try a sample complaint</p><button id="sample" type="button"></button></div>
+<aside class="safe-notice" id="safe-filing" hidden><strong data-text="safeTitle">Anonymous safety report</strong><p data-text="safeNotice"></p><button type="button" class="desk-button" data-quick-exit data-text="quickExit">Quick exit to Home</button></aside>
         <div class="draft">
           <label for="complaint" data-text="complaint">Complaint draft</label>
-          <div class="voice" data-state="idle">
+          <div class="voice" id="ordinary-voice" data-state="idle">
             <div class="voice-controls">
               <button id="speak" class="speak-button" type="button" aria-describedby="voice-privacy">
                 <span class="mic"><svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5v3m-3 0h6"/></svg></span>
@@ -148,8 +152,16 @@
             <p class="voice-status" id="voice-status" role="status"></p>
           </div>
           <textarea id="complaint" rows="5" maxlength="3000" dir="auto" aria-describedby="draft-note validation"></textarea>
-          <label for="area" data-text="area">Area or neighborhood (optional)</label>
+          <label id="area-label" for="area" data-text="area">Area or neighborhood (optional)</label>
           <input id="area" type="text" maxlength="150" dir="auto" autocomplete="off">
+          <div id="evidence-control" class="evidence-control">
+            <label for="evidence-file" data-text="photoLabel">Photo evidence (optional)</label>
+            <input type="file" id="evidence-file" accept="image/jpeg,image/png,image/webp" aria-describedby="evidence-help evidence-status">
+            <p id="evidence-help" class="draft-note" data-text="photoHelp"></p>
+            <p id="evidence-status" role="status"></p>
+            <img id="evidence-preview" class="desk-evidence" alt="" hidden>
+            <button type="button" id="evidence-remove" class="desk-button" data-text="photoRemove" hidden>Remove photo</button>
+          </div>
           <p id="draft-note" class="draft-note" data-text="draftNote">This draft stays on this page and is not sent to an office.</p>
           <p class="validation" id="validation" role="status"></p>
           <button type="submit" class="primary" data-text="submit">Submit Complaint</button>
@@ -190,7 +202,7 @@
         <ol class="steps" id="tracking-steps"><li data-text="filed">Filed</li><li data-text="routedStep">Routed</li><li>Pending</li><li data-text="confirmedStep">Citizen confirmed</li></ol>
         <p data-text="demoReceipt">Demo department, office and response deadline</p>
         <dl class="tracking-details"><div><dt data-text="department">department</dt><dd id="tracked-department"></dd></div><div><dt data-text="office">office</dt><dd id="tracked-office"></dd></div><div><dt data-text="escalation">escalation</dt><dd id="tracked-authority"></dd></div><div><dt data-text="createdAt">createdAt</dt><dd id="tracked-created" dir="ltr"></dd></div><div><dt data-text="deadline">deadline</dt><dd id="tracked-deadline" dir="ltr"></dd></div></dl>
-        <h4 data-text="complaint">Complaint</h4><p id="tracked-complaint" dir="auto"></p>
+        <h4 data-text="complaint">Complaint</h4><p id="tracked-complaint" dir="auto"></p><aside class="safe-notice" id="safe-tracking" hidden><p data-text="safeTimeline"></p><button class="desk-button" type="button" data-quick-exit data-text="quickExit">Quick exit to Home</button></aside>
         <p id="tracking-clock"><span data-text="countdownLabel">Time left</span> <bdi id="tracking-countdown" dir="ltr"></bdi></p>
         <p id="simulation-note" data-text="simulation" hidden></p>
         <div class="ticket-actions">
@@ -249,6 +261,46 @@
 </div><p id="empty-tickets" data-text="none"></p><ul id="ticket-list"></ul></section>
       <details class="tracking-settings"><summary data-text="trackingSettings">Tracking settings</summary><p data-text="resetHint">Restores only the four fictional tickets.</p><button type="button" id="reset-demo" data-text="resetDemo">Reset demo data</button><p id="reset-feedback" role="status"></p></details>
     </section>
+<section data-page="guided" class="panel page-shell guided-page" hidden>
+  <h1 data-text="guidedTitle">Speak and listen</h1>
+  <div id="guided-intro">
+    <p data-text="guidedIntro">Awaaz asks one question at a time. You can speak or tap.</p>
+    <p data-text="guidedPrivacy">Your browser may process microphone audio online. Use fictional details.</p>
+    <div class="guided-tools"><button type="button" class="site-button" id="guided-start" data-text="guidedStart">Start guided filing</button><button type="button" class="desk-button" id="guided-start-urdu" lang="ur" dir="rtl">اردو میں شروع کریں</button></div>
+    <a class="site-link" href="#file" data-text="guidedRegular">Use the standard complaint form</a>
+  </div>
+  <div id="guided-flow" hidden>
+    <div class="guided-prompt">
+      <div class="speaker-object" aria-hidden="true"><div class="speaker-rings"><i></i><i></i></div><span class="speaker-grille"><i></i></span></div>
+      <h2 id="guided-question" tabindex="-1"></h2>
+    </div>
+<aside class="safe-notice" id="safe-guided" hidden><strong data-text="safeTitle">Anonymous safety report</strong><p data-text="safeNotice"></p><button type="button" class="desk-button" data-quick-exit data-text="quickExit">Quick exit to Home</button></aside>
+    <div class="guided-tools">
+      <button type="button" id="guided-read" class="desk-button" data-text="guidedRead">Hear this question</button>
+      <div id="guided-voice" class="voice" data-state="idle">
+        <button type="button" id="guided-mic" class="speak-button" aria-describedby="guided-mic-note"><svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4m-3 0h6"/></svg><span id="guided-mic-label">Speak your answer</span></button>
+        <div class="dictation-wave wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+    </div>
+    <p id="guided-mic-note" class="voice-privacy" data-text="guidedPrivacy">Your browser may process microphone audio online. Use fictional details.</p>
+    <p id="guided-voice-status" role="status"></p><p id="guided-speech-notice" role="status"></p><p id="guided-transcript" hidden></p>
+    <p id="guided-feedback" role="status"></p>
+    <div id="guided-categories" class="front-categories"><button type="button" class="photo-choice" data-guide-choice="water"><img src="assets/water.webp" width="430" height="320" loading="lazy" decoding="async" alt=""><span data-text="water">water</span></button><button type="button" class="photo-choice" data-guide-choice="electricity"><img src="assets/electricity.webp" width="430" height="320" loading="lazy" decoding="async" alt=""><span data-text="electricity">electricity</span></button><button type="button" class="photo-choice" data-guide-choice="hospital"><img src="assets/hospital.webp" width="430" height="320" loading="lazy" decoding="async" alt=""><span data-text="hospital">hospital</span></button><button type="button" class="photo-choice" data-guide-choice="sanitation"><img src="assets/sanitation.webp" width="430" height="320" loading="lazy" decoding="async" alt=""><span data-text="sanitation">sanitation</span></button><button type="button" class="photo-choice" data-guide-choice="safety"><img src="assets/safety.webp" width="430" height="320" loading="lazy" decoding="async" alt=""><span data-text="safety">safety</span></button></div>
+    <div id="guided-description" hidden>
+      <label for="guided-text" data-text="guidedType">Type your answer</label>
+      <textarea id="guided-text" maxlength="3000" rows="4" dir="auto"></textarea>
+      <div class="guided-tools">
+        <button type="button" id="guided-example" class="desk-button" data-text="guidedExample">Use sample complaint</button>
+        <button type="button" id="guided-review" class="site-button" data-text="guidedReview">Review answer</button>
+      </div>
+    </div>
+    <div id="guided-confirm" hidden>
+      <p id="guided-summary" dir="auto"></p>
+      <div class="guided-tools"><button type="button" id="guided-yes" class="site-button" data-text="guidedYes">Yes, submit</button><button type="button" id="guided-no" class="desk-button" data-text="guidedNo">No, change it</button></div>
+    </div>
+    <button type="button" id="guided-back" class="desk-button" data-text="guidedBack" hidden>Back to previous question</button>
+  </div>
+</section>
 <section class="page-shell" data-page="department" hidden><h1 data-text="departmentTitle">Department desk</h1><p data-text="departmentIntro">See complaints routed to a simulated department.</p><div id="department-tools"></div><div id="department-queue"></div></section>
 <section class="page-shell" data-page="authority" hidden><h1 data-text="authorityTitle">Higher Authority</h1><p data-text="authorityIntro">Review overdue complaints and open their escalation slips.</p><div id="authority-tools"></div><div id="authority-queue"></div></section>
 <section class="page-shell login-page" data-page="login" hidden><h1 data-text="loginTitle">Choose a demo role</h1><p data-text="loginIntro">Open the citizen, department, or authority view. No account is needed.</p><p data-text="demoAccess"></p><form id="demo-profile" class="demo-profile">

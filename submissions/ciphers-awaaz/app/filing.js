@@ -1,3 +1,4 @@
+import { createAttachment } from "./attachment.js";
 import { createReceiptSpeech } from "./receipt-speech.js";
 import { routes } from "./routing.js";
 import { messages } from "./i18n.js";
@@ -24,9 +25,11 @@ const samples = {
     "نمونہ راستے پر شکایت درج کرنے کے لیے محفوظ جگہ درکار ہے۔"
   ]
 };
+export const complaintSample = (category, language) => samples[category]?.[language === "ur" ? 1 : 0] ?? "";
 const byId = id => document.getElementById(id);
 
 export function createFiling(resetRoute, stopDictation, store, onTicket) {
+  const attachment = createAttachment();
   const draft = byId("complaint");
   const area = byId("area");
   const form = byId("filing-form");
@@ -42,13 +45,17 @@ export function createFiling(resetRoute, stopDictation, store, onTicket) {
 
   function render() {
     const t = messages[language];
+    attachment.render(language);
     document.querySelectorAll(".steps li").forEach((step, index) => {
       const active = index === (issued ? 2 : category ? 1 : 0);
       if (active) step.setAttribute("aria-current", "step");
       else step.removeAttribute("aria-current");
     });
     byId("samples").hidden = !category;
-    if (category) byId("sample").textContent = samples[category][language === "ur" ? 1 : 0];
+    if (category) byId("sample").textContent = complaintSample(category, language);
+    const safety = category === "safety";
+    for (const id of ["ordinary-voice", "area", "area-label", "evidence-control"]) byId(id).hidden = safety;
+    byId("safe-filing").hidden = !safety;
     form.hidden = Boolean(issued);
     receipt.hidden = !issued;
     byId("validation").textContent = errors.map(key => t[key]).join(" ");
@@ -84,9 +91,10 @@ export function createFiling(resetRoute, stopDictation, store, onTicket) {
     errors = [];
     if (!category) errors.push("needCategory");
     if (!draft.value.trim()) errors.push("needText");
+    if (attachment.busy) errors.push("photoPreparing");
     if (errors.length) {
       render();
-      (category ? draft : form.querySelector("[data-category]")).focus();
+      (attachment.busy && category && draft.value.trim() ? byId("evidence-file") : category ? draft : form.querySelector("[data-category]")).focus();
       return;
     }
     stopDictation();
@@ -95,6 +103,15 @@ export function createFiling(resetRoute, stopDictation, store, onTicket) {
     const id = "AWZ-" + Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("").toUpperCase();
     issued = { id, category, description: draft.value.trim(), area: area.value.trim(), status: "submitted",
       created, deadline: created + routes[category].hours * 3600000 };
+    if (category === "safety") {
+      issued.description = messages.en.safeShared;
+      issued.area = "";
+      issued.privateReport = true;
+      draft.value = "";
+      area.value = "";
+    }
+    if (!issued.privateReport && attachment.value) issued.evidence = attachment.value;
+    attachment.clear();
     temporary = !store.save(issued);
     onTicket();
     render();
@@ -114,7 +131,9 @@ export function createFiling(resetRoute, stopDictation, store, onTicket) {
   });
   byId("listen-urdu").addEventListener("click", () => { if (issued) speech.play(issued, "ur"); });
   byId("listen-english").addEventListener("click", () => { if (issued) speech.play(issued, "en"); });
-  byId("another").addEventListener("click", () => {
+  function clearDraft() {
+    attachment.clear();
+    stopDictation();
     speech.clear();
     issued = undefined;
     category = undefined;
@@ -124,10 +143,18 @@ export function createFiling(resetRoute, stopDictation, store, onTicket) {
     area.value = "";
     resetRoute();
     render();
+  }
+  byId("another").addEventListener("click", () => {
+    clearDraft();
     form.querySelector("[data-category]").focus();
   });
   return {
+    clearDraft,
     select(value) {
+      if (value === "safety") {
+        stopDictation();
+        attachment.clear();
+      }
       category = value;
       errors = errors.filter(key => key !== "needCategory");
       render();

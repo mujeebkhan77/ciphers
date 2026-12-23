@@ -6,8 +6,8 @@ Problem 2 applies equal citizenship to public services. Awaaz turns that princip
 
 | Barrier | What we built |
 | --- | --- |
-| English-only forms and dense text | The same actions in English and right-to-left Urdu, five labeled category buttons, browser dictation, an editable draft, and sample complaints. |
-| Small type and hard-to-find controls | Adjustable text from 80% to 150%, high contrast, visible keyboard focus, and bilingual read-aloud. |
+| English-only forms and dense text | The same actions in English and right-to-left Urdu, five photographed categories, edit-and-submit filing, and a guided voice path that reads each question and asks permission before submitting. |
+| Small type and hard-to-find controls | Adjustable text from 80% to 150%, light, dark, and high-contrast themes, and Aasaan mode with larger photo choices and one question per screen. |
 | Unclear handoffs and missed deadlines | Visible demo routing, a tracking ID, a live deadline, a timestamped timeline, and a local escalation slip. |
 | Premature closure | A citizen can confirm resolution, reopen the complaint, or add a follow-up note while it is open. Reopening preserves the original ID and deadline. |
 
@@ -25,16 +25,24 @@ The prototype serves Urdu readers, older citizens, people with low vision, peopl
 
 ## How to test it
 
-1. From the repository root, run `python -m http.server 8000 --bind 127.0.0.1 --directory submissions/ciphers-awaaz/app` and open [the local app](http://127.0.0.1:8000/).
-2. Open **Accessibility settings**, select **اردو**, and try **A+** and **High contrast**. In the filing form, choose a category. Use **بول کر لکھیں** in a browser with speech recognition, or use a fictional sample and edit it. Submit, then try **Copy ID** and the two receipt listening buttons.
-3. In **Track & monitor**, find the new ticket by ID and check its deadline and timeline. Use **Simulate overdue**, or open the already-overdue `AWZ-DEMO-02`. Select **Escalate to Higher Authority**. Verify the authority, timestamps, overdue duration, and new timeline entry. Try copying, listening in either language, and **Print / Save PDF**. Close the slip to return to tracking.
-4. Open the awaiting-confirmation example `AWZ-DEMO-03`, confirm resolution, then reopen it. Add a follow-up note while it is open and reload to verify persistence. **Reset demo data** restores the four fictional examples and keeps user-filed tickets.
+From the repository root, run `python -m http.server 8000 --bind 127.0.0.1 --directory submissions/ciphers-awaaz/app` and open [the local app](http://127.0.0.1:8000/).
 
-Chrome checks covered keyboard activation and focus return, Urdu RTL at 320 px with 150% text and high contrast, blocked storage, clipboard fallback, and slip-only PDF output. Voice selection and the missing-Urdu fallback were exercised with simulated voices. Device playback and live dictation depend on the installed browser speech features.
+### Two-minute judge walkthrough
+
+| Time | Try this |
+| --- | --- |
+| 0:00 | On Home, choose **Speak your complaint** then **???? ??? ???? ????**. Hear the question with an Urdu voice, choose Water by voice or photo, and use a fictional sample if recognition is unavailable. Review the answer and say yes or select the confirmation button. |
+| 0:35 | Copy the tracking ID from the receipt. In **Department**, select Water, open the ticket, acknowledge it, and add a fictional reply. Choose **Mark action taken**. In **Track**, confirm resolution or reopen the ticket. |
+| 1:10 | Open `AWZ-DEMO-02` in **Authority** and leave a fictional directive. Open the citizen view, check the timeline, and generate the escalation slip. Try copying it or saving it as a PDF. |
+| 1:45 | Open **Accessibility settings** and try Aasaan mode, 150% text or high contrast. In the standard form, the Safety category files an anonymous generic ticket and provides **Quick exit**. |
+
+Ordinary filing accepts an optional resized photo that the demo officer can view. Safety filing discards typed details on submit, disables microphone and attachments for that step, and saves only a generic ticket with no neighborhood. Home, forms, and saved tickets work offline after the first successful cached visit on HTTPS or localhost. Browser speech may need internet or an installed voice, and microphone permissions depend on the browser and origin. The device and browser still manage their own history.
+
+Chrome checks covered keyboard focus, 320 px Urdu and English layouts at 150%, blocked storage, clipboard fallback, slip-only PDFs, offline reloads, and the shared workflow in two independent browser profiles. Speech paths were exercised with simulated voices and microphone events.
 
 ### Shared Wi-Fi demo
 
-Run `python submissions/ciphers-awaaz/server.py --host 0.0.0.0 --port 8000` and open `http://<laptop-LAN-address>:8000/` on the phone and laptop. Both must join the same trusted Wi-Fi. Use fictional data only. The server uses standard-library HTTP, JSON, Server-Sent Events, and a local data file outside the public app. Use `--data` to choose an alternate data file. The static command above needs no API and falls back to browser storage and same-origin tab synchronization.
+Run `python submissions/ciphers-awaaz/server.py --host 0.0.0.0 --port 8000` and open `http://<laptop-LAN-address>:8000/` on the phone and laptop. Both must join the same trusted Wi-Fi. Use fictional data only. The server uses standard-library HTTP, JSON, Server-Sent Events, and a local data file outside the public app. Use `--data` to choose an alternate data file. The static command above needs no API and falls back to browser storage and same-origin tab synchronization. For microphone access on a browser that blocks it over plain HTTP on a LAN address, use the laptop?s localhost URL or use the photo, text, and sample controls on the phone.
 
 On the second device, open **Login ? Department officer** and select the filed complaint. Acknowledge it, add a reply, and mark action taken. Watch the citizen tracker update. Simulate overdue, open **Higher Authority**, and add a directive. The tracker shows it in the audit timeline. The two workbenches can filter and export CSV.
 
