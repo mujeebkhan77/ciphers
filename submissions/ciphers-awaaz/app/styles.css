@@ -1,21 +1,44 @@
 :root {
   color-scheme: light;
-  --page: #edf3ef;
-  --surface: #ffffff;
-  --tint: #f4f8f5;
-  --ink: #172d27;
-  --muted: #465e53;
-  --border: #cbdad2;
+  --bg-page: #f4f8f7;
+  --bg-card: #ffffff;
+  --bg-subtle: #ebf3f1;
+  --brand: #075e54;
+  --brand-hover: #05473f;
+  --brand-soft: #e6f2f0;
+  --brand-border: #cde5e1;
+  --border: #dde7e5;
+  --text-main: #142e2c;
+  --text-muted: #4b5f5c;
+  --status-resolved: #1e7e34;
+  --status-resolved-bg: #e8f5e9;
+  --status-progress: #b45309;
+  --status-progress-bg: #fef3c7;
+  --status-overdue: #c62828;
+  --status-overdue-bg: #ffebee;
+  --status-escalated: #8e1c1c;
+  --focus-hc: #ffdf00;
+  --radius-card: 16px;
+  --radius-control: 10px;
+  --radius-pill: 999px;
+  --shadow-card: 0 8px 24px rgba(20, 46, 44, 0.06);
+  --shadow-subtle: 0 2px 8px rgba(20, 46, 44, 0.04);
+
+  --page: var(--bg-page);
+  --surface: var(--bg-card);
+  --tint: var(--bg-subtle);
+  --ink: var(--text-main);
+  --muted: var(--text-muted);
   --control-border: #758c80;
-  --accent: #075e54;
-  --accent-hover: #054941;
+  --accent: var(--brand);
+  --accent-hover: var(--brand-hover);
   --accent-text: #ffffff;
-  --focus: #17684c;
-  --hero: #dbeae0;
+  --focus: var(--brand);
+  --hero: var(--bg-page);
   --orbit: #8cb5a1;
-  --radius: 1rem;
-  --shadow: 0 15px 38px #193e2e0b;
-  font-family: "Segoe UI", system-ui, sans-serif;
+  --radius: var(--radius-card);
+  --shadow: var(--shadow-card);
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
 }
 
 :root[lang="ur"][dir="rtl"] {
@@ -690,4 +713,257 @@ h2 { font-size: 1.35rem; line-height: 1.4; letter-spacing: -0.025em; }
     border-block-start: 1px solid var(--border);
   }
   .primary-nav.is-open { display: flex; }
+}
+
+/* Header Accessibility Pill */
+.quick-a11y {
+  padding: 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.quick-a11y .chip-btn {
+  border-radius: 999px;
+  border-color: transparent;
+  min-height: 40px;
+  min-width: 40px;
+}
+
+/* Hero Reassurance Line */
+.hero-reassurance {
+  margin-block-start: 0.85rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* USWDS-style File Input & Evidence Preview */
+.evidence-upload { margin-block: 0.85rem; }
+.evidence-upload > label { display: block; font-weight: 650; margin-block-end: 0.35rem; }
+.usa-file-input {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 1.15rem;
+  border: 2px dashed var(--control-border);
+  border-radius: 0.75rem;
+  background: var(--tint);
+  color: var(--ink);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease;
+}
+.usa-file-input:hover, .usa-file-input.is-dragover {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+.usa-file-input-text { font-weight: 650; font-size: 0.95rem; }
+.usa-file-input-hint { font-size: 0.84rem; color: var(--muted); }
+.evidence-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.65rem 0 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.evidence-item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  background: var(--surface);
+}
+.evidence-thumb {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.4rem;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+.evidence-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.evidence-meta strong {
+  font-size: 0.9rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.evidence-meta span { font-size: 0.82rem; color: var(--muted); }
+.evidence-remove {
+  min-width: 40px;
+  min-height: 40px;
+  border: 1px solid var(--control-border);
+  border-radius: 0.45rem;
+  background: var(--tint);
+  color: var(--ink);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* GOV.UK Breadcrumbs, Notification Banner & USWDS Step Indicator */
+.govuk-breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.75rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 0.85rem;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+.govuk-breadcrumbs li + li::before {
+  content: "/";
+  margin-inline-end: 0.75rem;
+  color: var(--muted);
+}
+.govuk-notification-banner {
+  padding: 0.9rem 1rem;
+  border: 2px solid var(--accent);
+  border-inline-start-width: 6px;
+  border-radius: 0.65rem;
+  background: var(--tint);
+  margin-block-end: 1rem;
+}
+.usa-step-indicator {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.4rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.1rem;
+}
+.usa-step-indicator li {
+  padding-block-start: 0.45rem;
+  border-block-start: 4px solid var(--border);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.usa-step-indicator li.is-complete {
+  border-block-start-color: var(--accent);
+  color: var(--accent);
+}
+.usa-step-indicator li.is-current {
+  border-block-start-color: var(--ink);
+  color: var(--ink);
+  font-weight: 750;
+}
+@media (max-width: 42em) {
+  .usa-step-indicator { grid-template-columns: 1fr; gap: 0.35rem; }
+  .usa-step-indicator li {
+    border-block-start: 0;
+    border-inline-start: 4px solid var(--border);
+    padding-block-start: 0;
+    padding-inline-start: 0.6rem;
+  }
+  .usa-step-indicator li.is-complete { border-inline-start-color: var(--accent); }
+  .usa-step-indicator li.is-current { border-inline-start-color: var(--ink); }
+}
+
+/* Civic Complaint Management List Polish */
+.ticket-list {
+  display: grid;
+  gap: 0.6rem;
+}
+.ticket-list li {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.65rem 0.85rem;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--border);
+  border-radius: 0.7rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.ticket-list li bdi {
+  font-weight: 750;
+  color: var(--accent);
+  padding: 0.15rem 0.5rem;
+  border-radius: 0.35rem;
+  background: var(--tint);
+  border: 1px solid var(--border);
+}
+.ticket-badge {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: #e6f2f0;
+  color: #075e54;
+  border: 1px solid #cde5e1;
+}
+:root[data-contrast="high"] .ticket-badge {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+}
+@media (max-width: 36em) {
+  .ticket-list li { grid-template-columns: auto minmax(0, 1fr); }
+  .ticket-badge { justify-self: start; }
+}
+
+/* Top Prototype Strip */
+.top-strip {
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.25rem 1rem;
+  background: var(--bg-page);
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: center;
+  border-block-end: 1px solid var(--border);
+}
+
+/* Selected Category Card Polish */
+.category-card { position: relative; }
+.category-card[aria-pressed="true"] {
+  border: 2px solid var(--brand);
+  background: #f0f8f6;
+  box-shadow: 0 0 0 3px rgba(7, 94, 84, 0.12);
+}
+.category-card[aria-pressed="true"]::after {
+  content: "✓";
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-end: 0.5rem;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 999px;
+  background: var(--brand);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+}
+:root[data-contrast="high"] .category-card[aria-pressed="true"] {
+  background: var(--tint);
+  box-shadow: 0 0 0 3px var(--focus-hc);
+}
+
+/* Pulsing Microphone Ring (Active only when listening) */
+.voice[data-state="listening"] .speak-button .mic {
+  box-shadow: 0 0 0 6px rgba(7, 94, 84, 0.18), 0 0 0 12px rgba(7, 94, 84, 0.08);
+  animation: awaaz-pulse 1.5s ease-in-out infinite;
+}
+@keyframes awaaz-pulse {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(7, 94, 84, 0.2), 0 0 0 10px rgba(7, 94, 84, 0.08); }
+  50% { box-shadow: 0 0 0 8px rgba(7, 94, 84, 0.24), 0 0 0 16px rgba(7, 94, 84, 0.04); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .voice[data-state="listening"] .speak-button .mic { animation: none; }
 }

@@ -10,6 +10,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main" data-text="skip">Skip to main content</a>
+  <div class="top-strip" role="note">Awaaz • Accessible Bilingual Citizen Portal (Demo Prototype)</div>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#main">
@@ -72,6 +73,7 @@
             <span data-text="track">Track a complaint</span>
           </a>
         </div>
+        <p class="hero-reassurance" data-text="heroReassurance">Voice input supported • Urdu &amp; English • No account required • Fast &amp; accessible</p>
       </div>
       <div class="hero-art">
         <img class="hero-photo" src="assets/hero-illustration.svg" alt="Awaaz voice-first portal illustration showing diverse citizens speaking into a glowing microphone to submit complaints and receive resolved status" width="600" height="450" loading="eager">
@@ -142,17 +144,51 @@
           <textarea id="complaint" rows="5" dir="auto" aria-describedby="draft-note validation"></textarea>
           <label for="area" data-text="area">Area or neighborhood (optional)</label>
           <input id="area" type="text" dir="auto" autocomplete="off">
+
+          <div class="evidence-upload">
+            <label for="evidence-input" data-text="evidenceLabel">Attach photo evidence (optional, local preview only)</label>
+            <div id="evidence-dropzone" class="usa-file-input" tabindex="0" role="button" aria-describedby="evidence-hint">
+              <input id="evidence-input" type="file" accept="image/png,image/jpeg,image/webp" multiple class="sr-only">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <circle cx="8.5" cy="8.5" r="1.5"/>
+                <polyline points="21 15 16 10 5 21"/>
+              </svg>
+              <span class="usa-file-input-text" data-text="evidenceDrop">Drag and drop an image here, or click to browse</span>
+              <span id="evidence-hint" class="usa-file-input-hint" data-text="evidenceHint">PNG, JPG, or WebP up to 5 MB. Stays in your browser for this demo.</span>
+            </div>
+            <p id="evidence-error" class="validation" role="status"></p>
+            <ul id="evidence-preview-list" class="evidence-list" aria-live="polite"></ul>
+          </div>
+
           <p id="draft-note" class="draft-note" data-text="draftNote">This draft stays on this page and is not sent to an office.</p>
           <p class="validation" id="validation" role="status"></p>
           <button type="submit" class="primary" data-text="submit">Submit Complaint</button>
         </div>
         </form>
         <section id="receipt" tabindex="-1" aria-labelledby="confirmed" hidden>
-          <h3 id="confirmed" data-text="confirmed">Complaint submitted</h3>
-          <p data-text="trackingId">Tracking ID</p>
-          <div class="receipt-actions"><bdi dir="ltr" id="ticket-id"></bdi><button type="button" id="copy-id" data-text="copyId">Copy ID</button></div>
+          <nav class="govuk-breadcrumbs" aria-label="Breadcrumb">
+            <ol>
+              <li><a href="#main" data-text="breadcrumbHome">Home</a></li>
+              <li><a href="#saved-title" data-text="breadcrumbTrack">Track a complaint</a></li>
+            </ol>
+          </nav>
+
+          <div class="govuk-notification-banner" role="region" aria-labelledby="confirmed">
+            <h3 id="confirmed" data-text="confirmed">Complaint submitted</h3>
+            <div class="receipt-actions"><bdi dir="ltr" id="ticket-id"></bdi><button type="button" id="copy-id" data-text="copyId">Copy ID</button></div>
+          </div>
+
+          <ol class="usa-step-indicator" aria-label="Complaint progress">
+            <li class="is-complete"><span data-text="stepperFiled">Filed</span></li>
+            <li class="is-current"><span data-text="stepperRouted">Routed</span></li>
+            <li><span data-text="stepperProgress">In progress</span></li>
+            <li><span data-text="stepperConfirm">Awaiting confirmation</span></li>
+            <li><span data-text="stepperResolved">Resolved</span></li>
+          </ol>
+
           <p data-text="demoReceipt">Demo department, office and response deadline</p>
-          <dl class="receipt-details"><div><dt data-text="department">department</dt><dd id="issued-department"></dd></div><div><dt data-text="office">office</dt><dd id="issued-office"></dd></div><div><dt data-text="deadline">deadline</dt><dd id="issued-deadline"></dd></div></dl>
+          <dl class="receipt-details govuk-summary-list"><div><dt data-text="department">department</dt><dd id="issued-department"></dd></div><div><dt data-text="office">office</dt><dd id="issued-office"></dd></div><div><dt data-text="deadline">deadline</dt><dd id="issued-deadline"></dd></div></dl>
           <p id="ticket-storage" data-text="temporary" hidden></p>
           <div class="receipt-actions">
             <button type="button" id="listen-urdu" lang="ur" dir="rtl">اردو میں سنیں</button>

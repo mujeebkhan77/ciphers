@@ -147,3 +147,81 @@ if (menuToggle && primaryNav) {
   });
 }
 renderPreferences();
+
+/* Local-only evidence image preview (USWDS-style file input) */
+const dropzone = document.querySelector("#evidence-dropzone");
+const evidenceInput = document.querySelector("#evidence-input");
+const evidenceList = document.querySelector("#evidence-preview-list");
+const evidenceError = document.querySelector("#evidence-error");
+const maxBytes = 5 * 1024 * 1024;
+const allowedTypes = new Set(["image/png", "image/jpeg", "image/webp"]);
+
+function formatBytes(bytes) {
+  if (bytes < 1024) return `${bytes} B`;
+  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+}
+
+function handleEvidenceFiles(files) {
+  if (!evidenceList || !evidenceError) return;
+  evidenceError.textContent = "";
+  for (const file of files) {
+    if (!allowedTypes.has(file.type)) {
+      evidenceError.textContent = `${file.name}: PNG, JPG, or WebP only.`;
+      continue;
+    }
+    if (file.size > maxBytes) {
+      evidenceError.textContent = `${file.name}: exceeds 5 MB limit.`;
+      continue;
+    }
+    const item = document.createElement("li");
+    item.className = "evidence-item";
+    const img = document.createElement("img");
+    img.className = "evidence-thumb";
+    img.alt = file.name;
+    const url = URL.createObjectURL(file);
+    img.src = url;
+    const meta = document.createElement("div");
+    meta.className = "evidence-meta";
+    const name = document.createElement("strong");
+    name.textContent = file.name;
+    const size = document.createElement("span");
+    size.textContent = formatBytes(file.size);
+    meta.append(name, size);
+    const removeBtn = document.createElement("button");
+    removeBtn.type = "button";
+    removeBtn.className = "evidence-remove";
+    removeBtn.setAttribute("aria-label", `Remove ${file.name}`);
+    removeBtn.textContent = "×";
+    removeBtn.addEventListener("click", () => {
+      URL.revokeObjectURL(url);
+      item.remove();
+    });
+    item.append(img, meta, removeBtn);
+    evidenceList.append(item);
+  }
+}
+
+if (dropzone && evidenceInput) {
+  dropzone.addEventListener("click", () => evidenceInput.click());
+  dropzone.addEventListener("keydown", (event) => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      evidenceInput.click();
+    }
+  });
+  dropzone.addEventListener("dragover", (event) => {
+    event.preventDefault();
+    dropzone.classList.add("is-dragover");
+  });
+  dropzone.addEventListener("dragleave", () => dropzone.classList.remove("is-dragover"));
+  dropzone.addEventListener("drop", (event) => {
+    event.preventDefault();
+    dropzone.classList.remove("is-dragover");
+    if (event.dataTransfer?.files?.length) handleEvidenceFiles(event.dataTransfer.files);
+  });
+  evidenceInput.addEventListener("change", () => {
+    if (evidenceInput.files?.length) handleEvidenceFiles(evidenceInput.files);
+    evidenceInput.value = "";
+  });
+}
