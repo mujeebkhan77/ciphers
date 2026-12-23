@@ -38,64 +38,129 @@
     </section>
 
     <div class="workspace">
-      <section class="panel settings" id="preferences" tabindex="-1" aria-labelledby="settings-title">
-        <h2 id="settings-title" data-text="preferences">Accessibility settings</h2>
-        <p class="section-intro" data-text="settingsIntro">Make Awaaz easier to read and use.</p>
-        <noscript><p>Enable JavaScript to change accessibility settings.</p></noscript>
-
-        <fieldset class="setting-row">
-          <legend data-text="language">Language</legend>
-          <div class="choices" dir="ltr">
-            <label><input type="radio" name="language" value="en" checked><span lang="en">English</span></label>
-            <label><input type="radio" name="language" value="ur"><span lang="ur" dir="rtl">اردو</span></label>
+      <section class="panel filing" aria-labelledby="filing-title">
+        <h2 id="filing-title" data-text="file">File a complaint</h2>
+        <p class="section-intro" data-text="filingIntro">Choose a category to see its demo route, then write or dictate your draft.</p>
+        <ol class="steps"><li><span data-text="step1">Choose issue</span></li><li><span data-text="step2">Speak or type</span></li><li><span data-text="step3">Submitted & tracking ID issued</span></li></ol>
+        <form id="filing-form" novalidate>
+        <fieldset class="category-picker" aria-describedby="validation">
+          <legend data-text="category">Complaint category</legend>
+          <div class="categories">
+            <button class="category-card" type="button" data-category="water" aria-pressed="false">
+              <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5C9.6 7.2 6 10.9 6 14.4a6 6 0 0 0 12 0C18 10.9 14.4 7.2 12 3.5Z"/><path d="M9 14.5a3 3 0 0 0 3 3"/></svg>
+              <span data-text="water">Water</span>
+            </button>
+            <button class="category-card" type="button" data-category="electricity" aria-pressed="false">
+              <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13.5 2.8-8 11h6l-1 7.4 8-11h-6l1-7.4Z"/></svg>
+              <span data-text="electricity">Electricity</span>
+            </button>
+            <button class="category-card" type="button" data-category="hospital" aria-pressed="false">
+              <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>
+              <span data-text="hospital">Hospital</span>
+            </button>
+            <button class="category-card" type="button" data-category="sanitation" aria-pressed="false">
+              <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7m3.5 0-1 12a1.5 1.5 0 0 1-1.5 1.4H8A1.5 1.5 0 0 1 6.5 19l-1-12M10 10.5v6m4-6v6"/></svg>
+              <span data-text="sanitation">Sanitation</span>
+            </button>
+            <button class="category-card" type="button" data-category="safety" aria-pressed="false">
+              <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.4c0 4.4 3 7.5 7 9.6 4-2.1 7-5.2 7-9.6V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span data-text="safety">Harassment / Safety</span>
+            </button>
           </div>
         </fieldset>
 
-        <fieldset class="setting-row">
-          <legend data-text="textSize">Text size</legend>
-          <div class="text-scale">
-            <div class="choices" dir="ltr">
-              <button id="smaller-text" type="button"><span aria-hidden="true">A−</span><span class="sr-only" data-text="small">Decrease text size</span></button>
-              <button id="normal-text" type="button"><span aria-hidden="true">A</span><span class="sr-only" data-text="normal">Reset text size</span></button>
-              <button id="larger-text" type="button"><span aria-hidden="true">A+</span><span class="sr-only" data-text="large">Increase text size</span></button>
+        <section class="route" aria-labelledby="route-title">
+          <div class="route-heading">
+            <h3 id="route-title" data-text="routeTitle">Auto-routed to</h3>
+            <span id="route-demo" class="demo-label" data-text="demoLabel">Fictional demo route</span>
+          </div>
+          <p id="route-empty" class="route-note" data-text="routeEmpty">Select a category to see its department, office, deadline, and escalation authority.</p>
+          <dl id="route-details" class="route-details" hidden>
+            <div><dt data-text="department">Department</dt><dd data-route="department" dir="auto"></dd></div>
+            <div><dt data-text="office">Responsible office</dt><dd data-route="office" dir="auto"></dd></div>
+            <div><dt data-text="deadline">Response deadline</dt><dd data-route="deadline" dir="auto"></dd></div>
+            <div><dt data-text="escalation">Escalation authority</dt><dd data-route="escalation" dir="auto"></dd></div>
+          </dl>
+          <p class="sr-only" id="route-status" role="status"></p>
+        </section>
+
+        <div id="samples" hidden><p data-text="sample">Try a sample complaint</p><button id="sample" type="button"></button></div>
+        <div class="draft">
+          <label for="complaint" data-text="complaint">Complaint draft</label>
+          <div class="voice" data-state="idle">
+            <div class="voice-controls">
+              <button id="speak" class="speak-button" type="button" aria-describedby="voice-privacy">
+                <span class="mic"><svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5v3m-3 0h6"/></svg></span>
+                <span id="speak-label">Speak</span>
+              </button>
+              <div class="dictation-wave wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
             </div>
-            <output id="text-scale" class="scale-value" aria-live="polite" aria-atomic="true"><span class="sr-only" data-text="currentSize">Current text size </span><bdi>100%</bdi></output>
+            <p class="voice-privacy" id="voice-privacy" data-text="voicePrivacy">If you use the microphone, your browser may send audio to its speech service. Use fictional details for this demo.</p>
+            <p class="voice-status" id="voice-status" role="status"></p>
           </div>
-        </fieldset>
-
-        <div class="contrast-row">
-          <button class="contrast-toggle" type="button" aria-pressed="false">
-            <span data-text="contrast">High contrast</span>
-            <span class="toggle-state" aria-hidden="true">Off</span>
-          </button>
+          <textarea id="complaint" rows="5" dir="auto" aria-describedby="draft-note validation"></textarea>
+          <label for="area" data-text="area">Area or neighborhood (optional)</label>
+          <input id="area" type="text" dir="auto" autocomplete="off">
+          <p id="draft-note" class="draft-note" data-text="draftNote">This draft stays on this page and is not sent to an office.</p>
+          <p class="validation" id="validation" role="status"></p>
+          <button type="submit" class="primary" data-text="submit">Submit Complaint</button>
         </div>
-        <p id="storage-status" class="storage-status" role="status"></p>
+        </form>
+        <section id="receipt" tabindex="-1" aria-labelledby="confirmed" hidden>
+          <h3 id="confirmed" data-text="confirmed">Complaint submitted</h3>
+          <p data-text="trackingId">Tracking ID</p>
+          <div class="receipt-actions"><bdi dir="ltr" id="ticket-id"></bdi><button type="button" id="copy-id" data-text="copyId">Copy ID</button></div>
+          <p data-text="demoReceipt">Demo department, office and response deadline</p>
+          <dl class="receipt-details"><div><dt data-text="department">department</dt><dd id="issued-department"></dd></div><div><dt data-text="office">office</dt><dd id="issued-office"></dd></div><div><dt data-text="deadline">deadline</dt><dd id="issued-deadline"></dd></div></dl>
+          <p id="ticket-storage" data-text="temporary" hidden></p>
+          <div class="receipt-actions">
+            <button type="button" id="listen-urdu" lang="ur" dir="rtl">اردو میں سنیں</button>
+            <button type="button" id="listen-english" lang="en" dir="ltr">Listen in English</button>
+          </div>
+          <p id="speech-notice" role="status"></p>
+          <p id="speech-transcript" hidden></p>
+          <div class="receipt-actions"><button type="button" id="another" class="primary" data-text="again">File another complaint</button></div>
+          <p id="receipt-status" role="status"></p>
+        </section>
+        <section class="ticket-strip" aria-labelledby="saved-heading"><h3 id="saved-heading" data-text="saved">Submitted tickets</h3><p id="empty-tickets" data-text="none"></p><ul id="ticket-list"></ul></section>
       </section>
+      <div class="sidebar">
+        <section class="panel settings" id="preferences" tabindex="-1" aria-labelledby="settings-title">
+          <h2 id="settings-title" data-text="preferences">Accessibility settings</h2>
+          <p class="section-intro" data-text="settingsIntro">Make Awaaz easier to read and use.</p>
+          <noscript><p>Enable JavaScript to change accessibility settings.</p></noscript>
 
-      <aside class="panel preview" aria-labelledby="preview-title">
-        <h2 id="preview-title" data-text="preview">Portal preview</h2>
-        <p class="section-intro" id="preview-note" data-text="previewIntro">Complaint services are unavailable in this preview.</p>
-        <ul class="preview-list">
-          <li>
-            <article class="preview-card" tabindex="0" aria-labelledby="file-title" aria-describedby="file-note preview-note">
-              <span class="preview-icon document-icon" aria-hidden="true"></span>
-              <div>
-                <h3 id="file-title" data-text="file">File a complaint</h3>
-                <p id="file-note" data-text="fileDescription">Tell us about a public-service issue.</p>
+          <fieldset class="setting-row">
+            <legend data-text="language">Language</legend>
+            <div class="choices" dir="ltr">
+              <label><input type="radio" name="language" value="en" checked><span lang="en">English</span></label>
+              <label><input type="radio" name="language" value="ur"><span lang="ur" dir="rtl">اردو</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="setting-row">
+            <legend data-text="textSize">Text size</legend>
+            <div class="text-scale">
+              <div class="choices" dir="ltr">
+                <button id="smaller-text" type="button"><span aria-hidden="true">A−</span><span class="sr-only" data-text="small">Decrease text size</span></button>
+                <button id="normal-text" type="button"><span aria-hidden="true">A</span><span class="sr-only" data-text="normal">Reset text size</span></button>
+                <button id="larger-text" type="button"><span aria-hidden="true">A+</span><span class="sr-only" data-text="large">Increase text size</span></button>
               </div>
-            </article>
-          </li>
-          <li>
-            <article class="preview-card" tabindex="0" aria-labelledby="track-title" aria-describedby="track-note preview-note">
-              <span class="preview-icon tracking-icon" aria-hidden="true"></span>
-              <div>
-                <h3 id="track-title" data-text="track">Track a complaint</h3>
-                <p id="track-note" data-text="trackDescription">Check the status of a complaint you filed.</p>
-              </div>
-            </article>
-          </li>
-        </ul>
-      </aside>
+              <output id="text-scale" class="scale-value" aria-live="polite" aria-atomic="true"><span class="sr-only" data-text="currentSize">Current text size </span><bdi>100%</bdi></output>
+            </div>
+          </fieldset>
+
+          <div class="contrast-row">
+            <button class="contrast-toggle" type="button" aria-pressed="false">
+              <span data-text="contrast">High contrast</span>
+              <span class="toggle-state" aria-hidden="true">Off</span>
+            </button>
+          </div>
+          <p id="storage-status" class="storage-status" role="status"></p>
+        </section>
+
+
+      </div>
     </div>
   </main>
 </body>
