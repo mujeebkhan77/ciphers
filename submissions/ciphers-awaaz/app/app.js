@@ -1,3 +1,4 @@
+import { createSite } from "./site.js";
 import { createTicketStore } from "./tickets.js";
 import { createMonitor } from "./monitor.js";
 import { createFiling } from "./filing.js";
@@ -13,8 +14,7 @@ const smallerText = document.querySelector("#smaller-text");
 const normalText = document.querySelector("#normal-text");
 const largerText = document.querySelector("#larger-text");
 const scaleValue = document.querySelector("#text-scale bdi");
-const contrast = document.querySelector(".contrast-toggle");
-const contrastState = contrast.querySelector(".toggle-state");
+const themes = document.querySelectorAll('input[name="theme"]');
 const storageStatus = document.querySelector("#storage-status");
 const cards = document.querySelectorAll("[data-category]");
 const router = createRoutePreview({
@@ -41,13 +41,16 @@ const filing = createFiling(
   () => monitor.refresh()
 );
 
+const site = createSite(tickets, monitor, () => dictation.reset());
+
 function renderPreferences() {
   const copy = messages[preferences.language];
 
   root.lang = preferences.language;
   root.dir = preferences.language === "ur" ? "rtl" : "ltr";
   root.style.fontSize = `${preferences.scale}%`;
-  root.dataset.contrast = preferences.contrast ? "high" : "standard";
+  root.dataset.theme = preferences.theme;
+  root.dataset.contrast = preferences.theme === "high" ? "high" : "standard";
   document.title = copy.title;
 
   for (const element of translatedText) {
@@ -71,8 +74,8 @@ function renderPreferences() {
   smallerText.disabled = atMinimum;
   largerText.disabled = atMaximum;
 
-  contrast.setAttribute("aria-pressed", String(preferences.contrast));
-  contrastState.textContent = preferences.contrast ? copy.on : copy.off;
+  for (const theme of themes) theme.checked = theme.value === preferences.theme;
+  site.render(preferences.language);
 
   filing.render(preferences.language);
   monitor.render(preferences.language);
@@ -108,5 +111,5 @@ largerText.addEventListener("click", () => {
   updatePreference("scale", Math.min(textScale.max, preferences.scale + textScale.step));
 });
 
-contrast.addEventListener("click", () => updatePreference("contrast", !preferences.contrast));
+for (const theme of themes) theme.addEventListener("change", () => updatePreference("theme", theme.value));
 renderPreferences();

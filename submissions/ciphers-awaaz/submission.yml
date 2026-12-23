@@ -3,13 +3,11 @@ problem: 2
 principle: Equal rights for every citizen, whatever their faith, gender or ability
 live_url:
 features:
-  - English and Urdu interface with right-to-left layout
-  - Adjustable text size from 80% to 150% with saved preferences
-  - High-contrast mode with saved preferences
-  - Keyboard-accessible category selection with five inline icons
-  - Bilingual demo department routing with response times and escalation authorities
+  - English and Urdu RTL, adjustable text, three themes, and keyboard-accessible navigation
+  - Five photo-based categories with bilingual demo department routing
   - Editable complaint drafting with browser dictation, sample phrases, and manual entry
-  - Local ticket filing with tracking IDs, deadline receipts, copy and read-aloud controls, and saved tickets
-  - Tracking lookup, instant filters, live deadlines, and status-aware Urdu and English read-aloud
-  - Citizen confirmation and reopening, timestamped activity and notes, and fictional demo controls
-ai_tools: OpenAI Codex for planning, implementation, documentation, and browser checks for filing, tracking, citizen actions, and speech
+  - Local ticket filing with tracking IDs, deadline receipts, and bilingual read-aloud
+  - Tracking lookup, instant filters, live deadlines, and status-aware read-aloud
+  - Citizen confirmation, reopening, follow-up notes, and timestamped activity history
+  - Local Higher Authority escalation slips with bilingual playback, copy, and print or save as PDF
+ai_tools: OpenAI Codex for planning, implementation, documentation, and automated local checks

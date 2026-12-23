@@ -1,10 +1,15 @@
+import { createEscalationSlip } from "./escalation-slip.js";
 import { messages } from "./i18n.js";
 import { routes } from "./routing.js";
-import { effectiveDeadline, ticketStatus } from "./tickets.js";
+import { effectiveDeadline, historyLabels, ticketStatus } from "./tickets.js";
 import { createReceiptSpeech } from "./receipt-speech.js";
 
 const byId = id => document.getElementById(id);
-const iconFor = category => document.querySelector('[data-category="' + category + '"] svg').cloneNode(true);
+function iconFor(category) {
+  const icon = document.querySelector('[data-category="' + category + '"] svg').cloneNode(true);
+  icon.removeAttribute("hidden");
+  return icon;
+}
 const statuses = ["active", "overdue", "pending", "resolved"];
 
 function badge(element, status, copy) {
@@ -23,6 +28,7 @@ export function createMonitor(store) {
   const query = byId("tracking-id");
   const live = byId("tracking-transition");
   const speech = createReceiptSpeech(byId("tracking-speech-notice"), byId("tracking-transcript"));
+  const slip = createEscalationSlip(store, refresh);
   let language = "en";
   let selected;
   let unknown = false;
@@ -35,7 +41,7 @@ export function createMonitor(store) {
     selected = ticket.id;
     byId("note-text").value = "";
     byId("note-error").textContent = "";
-    byId("escalation-preview").open = false;
+    slip.close();
     query.value = ticket.id;
     unknown = false;
     previousStatus = undefined;
@@ -73,19 +79,16 @@ export function createMonitor(store) {
   }
 
   function paintHistory(ticket, copy, formatter) {
-    const labels = { filed: "eventFiled", routed: "eventRouted", expired: "eventExpired",
-      simulated: "eventSimulated", ready: "eventReady", confirmed: "eventConfirmed",
-      reopened: "eventReopened", note: "eventNote" };
     const fragment = document.createDocumentFragment();
     for (const event of [...ticket.history].sort((a, b) => a.at - b.at)) {
-      if (!Object.hasOwn(labels, event.type) || !Number.isFinite(event.at)) continue;
+      if (!Object.hasOwn(historyLabels, event.type) || !Number.isFinite(event.at)) continue;
       const li = document.createElement("li");
       const label = document.createElement("strong");
       const time = document.createElement("time");
       time.dateTime = new Date(event.at).toISOString();
       time.dir = "ltr";
       time.textContent = formatter.format(event.at);
-      label.textContent = copy[labels[event.type]];
+      label.textContent = copy[historyLabels[event.type]];
       li.append(label, time);
       if (event.type === "note") {
         const note = document.createElement("p");
@@ -141,9 +144,13 @@ export function createMonitor(store) {
     query.setAttribute("aria-invalid", String(unknown));
     const ticket = store.get(selected);
     card.hidden = !ticket;
-    if (!ticket) return;
+    if (!ticket) {
+      slip.close();
+      return;
+    }
     const status = ticketStatus(ticket, now);
     const deadline = effectiveDeadline(ticket);
+    if (status !== "overdue" && slip.isOpen) slip.close();
     if (previousStatus && previousStatus !== status && status === "overdue") live.textContent = copy.nowOverdue;
     const paint = previousStatus !== status || card.dataset.ticket !== ticket.id ||
       card.dataset.language !== language || card.dataset.deadline !== String(deadline) ||
@@ -171,8 +178,7 @@ export function createMonitor(store) {
       byId("confirm-resolved").hidden = status !== "pending";
       byId("reopen-ticket").hidden = status !== "resolved" && status !== "pending";
       byId("reopen-label").textContent = status === "resolved" ? copy.reopenResolved : copy.reopenAction;
-      byId("escalation-preview").hidden = status !== "overdue";
-      byId("preview-authority").textContent = route.escalation;
+      byId("open-slip").hidden = status !== "overdue";
       byId("note-form").hidden = status === "resolved";
       paintHistory(ticket, copy, formatter);
       badge(byId("tracked-badge"), status, copy);
@@ -204,6 +210,8 @@ export function createMonitor(store) {
     refresh();
     query.focus();
   });
+  byId("open-slip").addEventListener("click", () => slip.open(selected));
+
   const actionButtons = {
     "simulate-overdue": "simulate", "mark-ready": "ready",
     "confirm-resolved": "confirmed", "reopen-ticket": "reopened"
@@ -246,6 +254,7 @@ export function createMonitor(store) {
     }
   });
   byId("reset-demo").addEventListener("click", () => {
+    slip.close();
     store.resetDemo();
     live.textContent = "";
     previousStatus = undefined;
@@ -264,12 +273,14 @@ export function createMonitor(store) {
   document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
 
   return {
+    open,
     render(nextLanguage) {
       if (language !== nextLanguage) {
         speech.clear();
         live.textContent = "";
       }
       language = nextLanguage;
+      slip.render(language);
       refresh();
     },
     refresh

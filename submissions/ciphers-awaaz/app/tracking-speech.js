@@ -27,7 +27,7 @@ export function trackingScript(ticket, lang, status, id, now = Date.now()) {
       case "active":
         return `${intro}${detail} جواب کی آخری مدت میں تقریباً ${timeSpan(deadline - now, lang, true)} باقی ہیں۔ آپ یہاں اس شکایت کی صورتِ حال دیکھ سکتے ہیں۔`;
       case "overdue":
-        return `توجہ فرمائیں۔ ${intro} ادارے کی جواب دینے کی مدت ${timeSpan(now - deadline, lang)} پہلے گزر گئی ہے۔${detail} اعلیٰ اتھارٹی ${route.escalation} ہے۔ تفصیل کے لیے اعلیٰ اتھارٹی سے رجوع کرنے کا پیش منظر کھولیں۔`;
+        return `توجہ فرمائیں۔ ${intro} ادارے کی جواب دینے کی مدت ${timeSpan(now - deadline, lang)} پہلے گزر گئی ہے۔${detail} اعلیٰ اتھارٹی ${route.escalation} ہے۔ مقامی شکایت نامہ تیار کرنے کے لیے اعلیٰ اتھارٹی سے رجوع کرنے کا بٹن دبائیں۔`;
       case "pending":
         return `${intro} ادارے نے شکایت حل کی جانچ کے لیے تیار نشان زد کی ہے۔${detail} آپ کی منظوری کے بغیر شکایت بند نہیں ہوگی۔ مسئلہ حل ہو گیا ہے تو حل کی تصدیق کریں، ورنہ شکایت دوبارہ کھولیں۔`;
       case "resolved":
@@ -41,7 +41,7 @@ export function trackingScript(ticket, lang, status, id, now = Date.now()) {
     case "active":
       return `${intro}${detail} The department has about ${timeSpan(deadline - now, lang, true)} remaining to respond. Your ticket is being tracked here.`;
     case "overdue":
-      return `Attention. ${intro} The department missed its response deadline by ${timeSpan(now - deadline, lang)}.${detail} The escalation authority is ${route.escalation}. Open Escalate to Higher Authority to see the preview.`;
+      return `Attention. ${intro} The department missed its response deadline by ${timeSpan(now - deadline, lang)}.${detail} The escalation authority is ${route.escalation}. Choose Escalate to Higher Authority to generate a local escalation slip.`;
     case "pending":
       return `${intro} The department marked this complaint ready for your review.${detail} It will stay open until you approve. Choose Confirm resolved if the issue is fixed, or Reopen complaint if it still needs attention.`;
     case "resolved":

@@ -10,6 +10,12 @@ const demos = [
   ["AWZ-DEMO-04", "hospital", "resolved", -28, -22, "The fictional clinic needed a drinking-water refill.", "فرضی کلینک میں پینے کا پانی دوبارہ بھرنے کی ضرورت تھی۔"]
 ];
 
+export const historyLabels = {
+  filed: "eventFiled", routed: "eventRouted", expired: "eventExpired", simulated: "eventSimulated",
+  ready: "eventReady", confirmed: "eventConfirmed", reopened: "eventReopened", note: "eventNote",
+  escalated: "eventEscalated"
+};
+
 export function effectiveDeadline(ticket) {
   return ticket.simulatedDeadline ?? ticket.deadline;
 }
@@ -113,6 +119,8 @@ export function createTicketStore() {
       updated = change(ticket, "confirmed", now, { status: "resolved" });
     } else if (action === "reopened" && (status === "pending" || status === "resolved")) {
       updated = change(ticket, "reopened", now, { status: "submitted", simulatedDeadline: undefined });
+    } else if (action === "escalated" && status === "overdue") {
+      updated = change(ticket, "escalated", now);
     } else if (action === "note" && status !== "resolved" && note?.trim()) {
       updated = change(ticket, "note", now, {}, note.trim().slice(0, 240));
     }

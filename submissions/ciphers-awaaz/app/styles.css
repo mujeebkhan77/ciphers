@@ -631,3 +631,34 @@ bdi { unicode-bidi: isolate; overflow-wrap: anywhere; }
 .audit-note { white-space: pre-wrap; }
 .tracking-settings { margin-block-start: 1rem; }
 .tracking-settings summary { cursor: pointer; min-height: 40px; }
+
+.escalation-slip {
+  margin-block: 1rem; padding: clamp(.7rem, 2.5vw, 1.2rem);
+  border: 1px solid var(--control-border); border-inline-start: 4px solid var(--accent);
+  border-radius: .75rem; background: var(--surface); scroll-margin-block-start: 9rem;
+}
+.escalation-slip h5 { margin-block: .75rem .3rem; font-size: 1rem; }
+.escalation-slip #slip-title { margin-block-start: 0; font-size: 1.25rem; }
+.slip-disclaimer { color: var(--muted); font-weight: 650; }
+#slip-fields div { min-inline-size: 0; }
+#slip-fields dd[dir="ltr"] { text-align: match-parent; unicode-bidi: isolate; }
+#slip-history { padding-inline-start: 1.4rem; margin-block: .3rem; }
+#slip-history li { padding-block: .25rem; overflow-wrap: anywhere; }
+#slip-history time { display: block; color: var(--muted); unicode-bidi: isolate; text-align: match-parent; font-size: .9em; }
+#slip-transcript { overflow-wrap: anywhere; line-height: 1.85; }
+@media print {
+  @page { margin: 14mm; }
+  :root:has(#escalation-slip:not([hidden])) { font-size: 11pt !important; color-scheme: light; }
+  body:has(#escalation-slip:not([hidden])) { background: white; color: black; }
+  body:has(#escalation-slip:not([hidden])) > :not(main),
+  body:has(#escalation-slip:not([hidden])) main > :not(#tracking),
+  body:has(#escalation-slip:not([hidden])) #tracking > :not(#tracking-card),
+  body:has(#escalation-slip:not([hidden])) #tracking-card > :not(#escalation-slip),
+  body:has(#escalation-slip:not([hidden])) #escalation-slip > :not(#slip-body) { display: none !important; }
+  body:has(#escalation-slip:not([hidden])) :is(main, #tracking, #tracking-card, #escalation-slip, #slip-body) {
+    display: block; inline-size: auto; margin: 0; padding: 0; border: 0; outline: 0;
+    color: black; background: white; box-shadow: none;
+  }
+  #slip-body :is(p, dt, dd, time) { color: black; }
+  #slip-fields div, #slip-history li { break-inside: avoid; }
+}

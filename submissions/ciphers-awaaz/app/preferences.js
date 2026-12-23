@@ -1,6 +1,6 @@
 const storageKey = "awaaz.preferences";
 export const textScale = { min: 80, normal: 100, max: 150, step: 10 };
-const defaults = { language: "en", scale: textScale.normal, contrast: false };
+const defaults = { language: "en", scale: textScale.normal, theme: "light" };
 const previousScales = new Map([["small", 90], ["default", 100], ["large", 125]]);
 
 function readTextScale(values) {
@@ -28,7 +28,7 @@ export function loadPreferences() {
     preferences: {
       language: values?.language === "ur" ? "ur" : defaults.language,
       scale: readTextScale(values),
-      contrast: values?.contrast === true
+      theme: ["light", "dark", "high"].includes(values?.theme) ? values.theme : values?.contrast === true ? "high" : defaults.theme
     },
     storageAvailable: true
   };

@@ -6,38 +6,87 @@
   <meta name="theme-color" content="#edf3ef">
   <title>Awaaz | Citizen portal</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="design.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-text="skip">Skip to main content</a>
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand">
-        <span class="brand-mark wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-        <span>
-          <span class="brand-name" data-text="brand">Awaaz</span>
-          <span class="brand-caption" data-text="portal">Citizen portal</span>
-        </span>
-      </div>
-      <nav class="header-nav"><a class="header-link" href="#filing" data-text="file">File a complaint</a><a class="header-link" href="#tracking" data-text="monitor">Track &amp; monitor</a><a class="header-link" href="#preferences" data-text="preferences">Accessibility settings</a></nav>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#home" class="brand" aria-label="Awaaz | آواز">
+      <span class="brand-mark wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      <span class="brand-name" data-text="brand">Awaaz</span>
+    </a>
+    <nav class="desktop-nav" aria-label="Main"><a href="#home" data-nav="home" data-text="navHome">Home</a><a href="#file" data-nav="file" data-text="navFile">File</a><a href="#track" data-nav="track" data-text="navTrack">Track</a><a href="#department" data-nav="department" data-text="navDepartment">Department</a><a href="#authority" data-nav="authority" data-text="navAuthority">Authority</a><a href="#login" data-nav="login" data-text="navLogin">Login</a></nav>
+    <div class="header-tools">
+      <details class="mobile-nav" id="mobile-nav"><summary data-text="navMenu">Menu</summary><nav><a href="#home" data-nav="home" data-text="navHome">Home</a><a href="#file" data-nav="file" data-text="navFile">File</a><a href="#track" data-nav="track" data-text="navTrack">Track</a><a href="#department" data-nav="department" data-text="navDepartment">Department</a><a href="#authority" data-nav="authority" data-text="navAuthority">Authority</a><a href="#login" data-nav="login" data-text="navLogin">Login</a></nav></details>
+      <details class="access-menu" id="access-menu"><summary data-text="preferences">Accessibility settings</summary>        <section class="panel settings" id="preferences" tabindex="-1" aria-labelledby="settings-title">
+          <h2 id="settings-title" data-text="preferences">Accessibility settings</h2>
+          <p class="section-intro" data-text="settingsIntro">Make Awaaz easier to read and use.</p>
+          <noscript><p>Enable JavaScript to change accessibility settings.</p></noscript>
+
+          <fieldset class="setting-row">
+            <legend data-text="language">Language</legend>
+            <div class="choices" dir="ltr">
+              <label><input type="radio" name="language" value="en" checked><span lang="en">English</span></label>
+              <label><input type="radio" name="language" value="ur"><span lang="ur" dir="rtl">اردو</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="setting-row">
+            <legend data-text="textSize">Text size</legend>
+            <div class="text-scale">
+              <div class="choices" dir="ltr">
+                <button id="smaller-text" type="button"><span aria-hidden="true">A−</span><span class="sr-only" data-text="small">Decrease text size</span></button>
+                <button id="normal-text" type="button"><span aria-hidden="true">A</span><span class="sr-only" data-text="normal">Reset text size</span></button>
+                <button id="larger-text" type="button"><span aria-hidden="true">A+</span><span class="sr-only" data-text="large">Increase text size</span></button>
+              </div>
+              <output id="text-scale" class="scale-value" aria-live="polite" aria-atomic="true"><span class="sr-only" data-text="currentSize">Current text size </span><bdi>100%</bdi></output>
+            </div>
+          </fieldset>
+
+          <fieldset class="setting-row theme-row"><legend data-text="theme">Appearance</legend><div class="choices"><label><input type="radio" name="theme" value="light" checked><span data-text="light">Light</span></label><label><input type="radio" name="theme" value="dark"><span data-text="dark">Dark</span></label><label><input type="radio" name="theme" value="high"><span data-text="contrast">High contrast</span></label></div></fieldset>
+          <p id="storage-status" class="storage-status" role="status"></p>
+        </section></details>
     </div>
-  </header>
+  </div>
+</header>
 
   <main class="container" id="main" tabindex="-1">
-    <section class="hero" aria-labelledby="welcome">
-      <div class="hero-copy">
-        <h1 id="welcome" data-text="welcome">A voice for every citizen.</h1>
-        <p data-text="intro">Awaaz is a bilingual public-service complaint portal designed for equal access.</p>
+<div data-page="home">
+  <section class="front-hero" aria-labelledby="welcome">
+    <div class="front-copy">
+      <p class="front-kicker" data-text="portal">Citizen portal</p>
+      <h1 id="welcome" data-text="heroTitle">Your voice. Your right to be heard.</h1>
+      <p class="front-description" data-text="heroBody">Report a public-service issue in Urdu or English. Track the response and have the final say on whether it’s resolved.</p>
+      <div class="front-actions">
+        <a class="site-button main-cta" href="#file" data-focus-voice><span data-text="speakHome">Speak your complaint</span> <span aria-hidden="true">↗</span></a>
+        <a class="site-link" href="#track" data-text="trackHome">Track a complaint</a>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="orbit orbit-outer"></div>
-        <div class="orbit orbit-middle"></div>
-        <div class="orbit orbit-inner"></div>
-        <div class="signal wave"><i></i><i></i><i></i><i></i><i></i></div>
-      </div>
-    </section>
+      <p data-text="demoDisclosure">A local demo. Departments and deadlines are simulated.</p>
+    </div>
+    <div class="front-image">
+      <img src="assets/hero.webp" width="1240" height="930" fetchpriority="high" loading="eager" alt="">
+      <div class="photo-place" data-text="heroPlace">Lahore, Pakistan</div>
+      <div class="speaker-object" aria-hidden="true"><div class="speaker-rings"><i></i><i></i></div><span class="speaker-grille"><i></i></span></div>
+    </div>
+  </section>
 
-    <div class="workspace">
+  <dl class="home-counts"><div><dt data-text="total">total</dt><dd data-home-count="total">0</dd></div><div><dt data-text="active">active</dt><dd data-home-count="active">0</dd></div><div><dt data-text="overdue">overdue</dt><dd data-home-count="overdue">0</dd></div><div><dt data-text="resolved">resolved</dt><dd data-home-count="resolved">0</dd></div></dl>
+
+  <section class="site-section" aria-labelledby="choose-heading">
+    <div class="section-heading"><h2 id="choose-heading" data-text="categoryHeading">What needs attention?</h2><p data-text="categoryHelp">Choose a category to start a complaint.</p></div>
+    <div class="front-categories"><a class="photo-choice" href="#file" data-home-category="water"><img src="assets/water.webp" width="430" height="320" loading="lazy" decoding="async" alt=""><span><strong data-text="water">water</strong><i aria-hidden="true">↗</i></span></a><a class="photo-choice" href="#file" data-home-category="electricity"><img src="assets/electricity.webp" width="430" height="320" loading="lazy" decoding="async" alt=""><span><strong data-text="electricity">electricity</strong><i aria-hidden="true">↗</i></span></a><a class="photo-choice" href="#file" data-home-category="hospital"><img src="assets/hospital.webp" width="430" height="320" loading="lazy" decoding="async" alt=""><span><strong data-text="hospital">hospital</strong><i aria-hidden="true">↗</i></span></a><a class="photo-choice" href="#file" data-home-category="sanitation"><img src="assets/sanitation.webp" width="430" height="320" loading="lazy" decoding="async" alt=""><span><strong data-text="sanitation">sanitation</strong><i aria-hidden="true">↗</i></span></a><a class="photo-choice" href="#file" data-home-category="safety"><img src="assets/safety.webp" width="430" height="320" loading="lazy" decoding="async" alt=""><span><strong data-text="safety">safety</strong><i aria-hidden="true">↗</i></span></a></div>
+  </section>
+
+  <section class="how-section site-section" aria-labelledby="how-heading">
+    <img src="assets/guide.webp" width="800" height="560" loading="lazy" decoding="async" alt="">
+    <div><h2 id="how-heading" data-text="howHeading">How Awaaz works</h2>
+      <ol><li><strong data-text="step1">step1</strong><p data-text="howOne">Speak or type in the language you prefer.</p></li><li><strong data-text="routedStep">routedStep</strong><p data-text="howTwo">See who is responsible and when a response is due.</p></li><li><strong data-text="navTrack">navTrack</strong><p data-text="howThree">Follow the response, confirm a fix, or reopen the issue.</p></li></ol>
+    </div>
+  </section>
+</div>
+    <div data-page="file" hidden>
       <section class="panel filing" id="filing" aria-labelledby="filing-title">
         <h2 id="filing-title" data-text="file">File a complaint</h2>
         <p class="section-intro" data-text="filingIntro">Choose a category to see its demo route, then write or dictate your draft.</p>
@@ -46,24 +95,24 @@
         <fieldset class="category-picker" aria-describedby="validation">
           <legend data-text="category">Complaint category</legend>
           <div class="categories">
-            <button class="category-card" type="button" data-category="water" aria-pressed="false">
-              <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5C9.6 7.2 6 10.9 6 14.4a6 6 0 0 0 12 0C18 10.9 14.4 7.2 12 3.5Z"/><path d="M9 14.5a3 3 0 0 0 3 3"/></svg>
+            <button class="category-card" type="button" data-category="water" aria-pressed="false"><svg hidden class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5C9.6 7.2 6 10.9 6 14.4a6 6 0 0 0 12 0C18 10.9 14.4 7.2 12 3.5Z"/><path d="M9 14.5a3 3 0 0 0 3 3"/></svg>
+              <img src="assets/water.webp" width="430" height="320" loading="lazy" decoding="async" alt="">
               <span data-text="water">Water</span>
             </button>
-            <button class="category-card" type="button" data-category="electricity" aria-pressed="false">
-              <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13.5 2.8-8 11h6l-1 7.4 8-11h-6l1-7.4Z"/></svg>
+            <button class="category-card" type="button" data-category="electricity" aria-pressed="false"><svg hidden class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13.5 2.8-8 11h6l-1 7.4 8-11h-6l1-7.4Z"/></svg>
+              <img src="assets/electricity.webp" width="430" height="320" loading="lazy" decoding="async" alt="">
               <span data-text="electricity">Electricity</span>
             </button>
-            <button class="category-card" type="button" data-category="hospital" aria-pressed="false">
-              <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>
+            <button class="category-card" type="button" data-category="hospital" aria-pressed="false"><svg hidden class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg>
+              <img src="assets/hospital.webp" width="430" height="320" loading="lazy" decoding="async" alt="">
               <span data-text="hospital">Hospital</span>
             </button>
-            <button class="category-card" type="button" data-category="sanitation" aria-pressed="false">
-              <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7m3.5 0-1 12a1.5 1.5 0 0 1-1.5 1.4H8A1.5 1.5 0 0 1 6.5 19l-1-12M10 10.5v6m4-6v6"/></svg>
+            <button class="category-card" type="button" data-category="sanitation" aria-pressed="false"><svg hidden class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4.5h6V7m3.5 0-1 12a1.5 1.5 0 0 1-1.5 1.4H8A1.5 1.5 0 0 1 6.5 19l-1-12M10 10.5v6m4-6v6"/></svg>
+              <img src="assets/sanitation.webp" width="430" height="320" loading="lazy" decoding="async" alt="">
               <span data-text="sanitation">Sanitation</span>
             </button>
-            <button class="category-card" type="button" data-category="safety" aria-pressed="false">
-              <svg class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.4c0 4.4 3 7.5 7 9.6 4-2.1 7-5.2 7-9.6V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+            <button class="category-card" type="button" data-category="safety" aria-pressed="false"><svg hidden class="category-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5.4c0 4.4 3 7.5 7 9.6 4-2.1 7-5.2 7-9.6V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+              <img src="assets/safety.webp" width="430" height="320" loading="lazy" decoding="async" alt="">
               <span data-text="safety">Harassment / Safety</span>
             </button>
           </div>
@@ -93,7 +142,7 @@
                 <span class="mic"><svg class="mic-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5v3m-3 0h6"/></svg></span>
                 <span id="speak-label">Speak</span>
               </button>
-              <div class="dictation-wave wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="speaker-object" aria-hidden="true"><div class="speaker-rings"><i></i><i></i></div><span class="speaker-grille"><i></i></span></div><div class="dictation-wave wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
             </div>
             <p class="voice-privacy" id="voice-privacy" data-text="voicePrivacy">If you use the microphone, your browser may send audio to its speech service. Use fictional details for this demo.</p>
             <p class="voice-status" id="voice-status" role="status"></p>
@@ -123,45 +172,8 @@
           <p id="receipt-status" role="status"></p>
         </section>
       </section>
-      <div class="sidebar">
-        <section class="panel settings" id="preferences" tabindex="-1" aria-labelledby="settings-title">
-          <h2 id="settings-title" data-text="preferences">Accessibility settings</h2>
-          <p class="section-intro" data-text="settingsIntro">Make Awaaz easier to read and use.</p>
-          <noscript><p>Enable JavaScript to change accessibility settings.</p></noscript>
-
-          <fieldset class="setting-row">
-            <legend data-text="language">Language</legend>
-            <div class="choices" dir="ltr">
-              <label><input type="radio" name="language" value="en" checked><span lang="en">English</span></label>
-              <label><input type="radio" name="language" value="ur"><span lang="ur" dir="rtl">اردو</span></label>
-            </div>
-          </fieldset>
-
-          <fieldset class="setting-row">
-            <legend data-text="textSize">Text size</legend>
-            <div class="text-scale">
-              <div class="choices" dir="ltr">
-                <button id="smaller-text" type="button"><span aria-hidden="true">A−</span><span class="sr-only" data-text="small">Decrease text size</span></button>
-                <button id="normal-text" type="button"><span aria-hidden="true">A</span><span class="sr-only" data-text="normal">Reset text size</span></button>
-                <button id="larger-text" type="button"><span aria-hidden="true">A+</span><span class="sr-only" data-text="large">Increase text size</span></button>
-              </div>
-              <output id="text-scale" class="scale-value" aria-live="polite" aria-atomic="true"><span class="sr-only" data-text="currentSize">Current text size </span><bdi>100%</bdi></output>
-            </div>
-          </fieldset>
-
-          <div class="contrast-row">
-            <button class="contrast-toggle" type="button" aria-pressed="false">
-              <span data-text="contrast">High contrast</span>
-              <span class="toggle-state" aria-hidden="true">Off</span>
-            </button>
-          </div>
-          <p id="storage-status" class="storage-status" role="status"></p>
-        </section>
-
-
-      </div>
     </div>
-    <section class="panel monitor" id="tracking" aria-labelledby="tracking-title">
+    <section class="panel monitor" id="tracking" data-page="track" hidden aria-labelledby="tracking-title">
       <h2 id="tracking-title" data-text="monitor">Track &amp; monitor</h2>
       <form id="tracking-form" class="tracking-search">
         <label for="tracking-id" data-text="findTicket">Find a ticket by its tracking ID</label>
@@ -186,8 +198,30 @@
           <button type="button" id="mark-ready" data-text="readyAction">Mark ready for citizen check (demo)</button>
           <button type="button" id="confirm-resolved" data-text="confirmAction">Confirm resolved</button>
           <button type="button" id="reopen-ticket"><span id="reopen-label">Reopen complaint</span></button>
-          <details id="escalation-preview"><summary data-text="escalatePreview">Escalate to Higher Authority</summary><p id="preview-authority"></p><p data-text="escalateNote">Preview only. This browser does not send an escalation.</p></details>
+          <button type="button" id="open-slip" data-text="escalatePreview" aria-controls="escalation-slip" aria-expanded="false" hidden>Escalate to Higher Authority</button>
         </div>
+        <section id="escalation-slip" class="escalation-slip" tabindex="-1" aria-labelledby="slip-title" hidden>
+          <div id="slip-body" tabindex="-1">
+            <h4 id="slip-title" data-text="slipTitle">Escalation slip</h4>
+            <p class="slip-disclaimer" data-text="slipLocal">Local simulation. The routing and deadlines are fictional. Awaaz does not send this slip to anyone.</p>
+            <p id="slip-simulation" data-text="simulation" hidden></p>
+            <dl id="slip-fields" class="tracking-details"></dl>
+            <h5 data-text="slipTimeline">Recent timeline events</h5>
+            <ol id="slip-history"></ol>
+          </div>
+          <div class="receipt-actions">
+            <button type="button" id="copy-slip" data-text="slipCopy">Copy escalation slip</button>
+            <button type="button" id="print-slip" data-text="slipPrint">Print / Save PDF</button>
+            <button type="button" id="close-slip" data-text="slipClose">Close slip</button>
+          </div>
+          <p id="slip-status" role="status"></p>
+          <h5 data-text="slipRead">Read slip aloud</h5>
+          <div class="receipt-actions">
+            <button type="button" id="slip-listen-ur" lang="ur" dir="rtl">اردو میں سنیں</button>
+            <button type="button" id="slip-listen-en" lang="en" dir="ltr">Listen in English</button>
+          </div>
+          <p id="slip-speech-notice" role="status"></p><p id="slip-transcript" hidden></p>
+        </section>
         <section aria-labelledby="timeline-heading">
           <h4 id="timeline-heading" data-text="timeline">Activity timeline</h4><ol id="ticket-history"></ol>
         </section>
@@ -215,6 +249,16 @@
 </div><p id="empty-tickets" data-text="none"></p><ul id="ticket-list"></ul></section>
       <details class="tracking-settings"><summary data-text="trackingSettings">Tracking settings</summary><p data-text="resetHint">Restores only the four fictional tickets.</p><button type="button" id="reset-demo" data-text="resetDemo">Reset demo data</button><p id="reset-feedback" role="status"></p></details>
     </section>
+<section class="page-shell" data-page="department" hidden><h1 data-text="departmentTitle">Department desk</h1><p data-text="departmentIntro">See complaints routed to a simulated department.</p><div id="department-tools"></div><div id="department-queue"></div></section>
+<section class="page-shell" data-page="authority" hidden><h1 data-text="authorityTitle">Higher Authority</h1><p data-text="authorityIntro">Review overdue complaints and open their escalation slips.</p><div id="authority-tools"></div><div id="authority-queue"></div></section>
+<section class="page-shell login-page" data-page="login" hidden><h1 data-text="loginTitle">Choose a demo role</h1><p data-text="loginIntro">Open the citizen, department, or authority view. No account is needed.</p><div class="role-choices"><a class="site-button" href="#file" data-role="file" data-text="roleCitizen">Citizen</a><a class="site-button" href="#department" data-role="department" data-text="roleOfficer">Department officer</a><a class="site-button" href="#authority" data-role="authority" data-text="roleAuthority">Higher Authority</a></div></section>
+<section class="page-shell" data-page="about" hidden><h1 data-text="aboutTitle">Equal access to public services</h1><p data-text="aboutBody">Awaaz gives citizens the same options in Urdu and English. You can speak, type, read, or listen. The citizen decides whether a complaint is resolved.</p><h2 data-text="creditsHeading">Photography and type</h2><p data-text="creditsBody">Photographs from Pexels. Urdu type uses Noto Naskh Arabic, distributed under the SIL Open Font License.</p><ul><li><a href="https://www.pexels.com/photo/32871300/">Ahmar Graphy · Lahore street</a></li><li><a href="https://www.pexels.com/photo/40672902/">Anzal Memon · water</a></li><li><a href="https://www.pexels.com/photo/20724134/">Amit Mehra · electricity</a></li><li><a href="https://www.pexels.com/photo/6129141/">RDNE Stock project · hospital</a></li><li><a href="https://www.pexels.com/photo/19775307/">Yori H · sanitation</a></li><li><a href="https://www.pexels.com/photo/11843337/">Mathilde Langevin · safety</a></li><li><a href="https://www.pexels.com/photo/5206291/">Antoni Shkraba · guide</a></li><li><a href="https://www.pexels.com/photo/9255443/">Shazaf Zafar · help</a></li></ul></section>
   </main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-help"><img src="assets/help.webp" width="700" height="510" loading="lazy" decoding="async" alt=""><div><h2 data-text="helpHeading">Need a hand?</h2><p data-text="helpBody">Choose Urdu, make the text larger, or use high contrast. You can type whenever voice is unavailable.</p><a href="#about" class="site-link" data-text="navAbout">About &amp; accessibility</a></div></div>
+    <div class="footer-bottom"><a href="#home" class="footer-brand">Awaaz | آواز</a><nav><a href="#file" data-nav="file" data-text="navFile">File</a><a href="#track" data-nav="track" data-text="navTrack">Track</a><a href="#about" data-nav="about" data-text="photosBy">Photo credits</a></nav><span>Team Ciphers</span></div>
+  </div>
+</footer>
 </body>
 </html>

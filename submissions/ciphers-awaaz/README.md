@@ -2,35 +2,52 @@
 
 ## Quaid's principle
 
-Problem 2 applies equal citizenship to access to public services. The interface gives Urdu and English the same controls and supports right-to-left Urdu, adjustable text size, and a high-contrast view. The controls are visible on the main screen and work with a keyboard.
+Problem 2 applies equal citizenship to public services. Awaaz turns that principle into decisions citizens can test.
+
+| Barrier | What we built |
+| --- | --- |
+| English-only forms and dense text | The same actions in English and right-to-left Urdu, five labeled category buttons, browser dictation, an editable draft, and sample complaints. |
+| Small type and hard-to-find controls | Adjustable text from 80% to 150%, high contrast, visible keyboard focus, and bilingual read-aloud. |
+| Unclear handoffs and missed deadlines | Visible demo routing, a tracking ID, a live deadline, a timestamped timeline, and a local escalation slip. |
+| Premature closure | A citizen can confirm resolution, reopen the complaint, or add a follow-up note while it is open. Reopening preserves the original ID and deadline. |
 
 ## The problem
 
-People who find English-only forms or small text difficult can struggle to use public complaint portals.
+People can struggle to file a public-service complaint, find the responsible office, and learn what happens next. Language, small text, and unclear procedures compound those barriers.
 
 ## Our solution
 
-Choose one of five complaint categories to preview the demo department, responsible office, response deadline, and escalation authority. Type or dictate a complaint draft and optionally add an area or neighborhood. The route values are fictional demonstration assignments. Submit a fictional complaint to receive a tracking ID and an absolute demo response deadline. Tickets stay in this browser. If storage is unavailable, the ticket remains visible for this page session. Language, text size, and contrast settings persist when local storage is available.
+Awaaz is a static browser prototype for filing and tracking complaints. All routing assignments, office names, response times, escalation authorities, and seeded tickets are fictional demo values. Complaints, notes, and preferences are stored locally in the current browser. When storage is blocked, the app keeps tickets for the current page session. The app sends no complaint or escalation to an agency. The browser's speech service may process microphone audio, so use fictional details in the demo.
 
 ## Who benefits
 
-The design supports Urdu readers, older citizens, people with low vision, and people who use a keyboard to navigate.
+The prototype serves Urdu readers, older citizens, people with low vision, people who rely on keyboard navigation, and citizens who find dense forms hard to use.
 
 ## How to test it
 
-1. From the repository root, run `python -m http.server 8000 --bind 127.0.0.1 --directory submissions/ciphers-awaaz/app` and open [localhost:8000](http://127.0.0.1:8000/).
-2. Select **اردو**. Check that the text translates and the layout reads right to left. Select **English** to switch back.
-3. Use **A−** and **A+** to adjust text by 10 percentage points between 80% and 150%. Use **A** to reset to 100%. Turn on **High contrast** and reload to verify that the exact scale, language, and contrast settings persist.
-4. Use Tab to reach the controls, arrow keys to change the language selection, and Space or Enter to activate a category. Check all five routes, then switch languages and confirm the selected route stays visible in Urdu.
-5. Type a fictional draft and an optional neighborhood. Select **Speak** in a speech-enabled browser, allow the mic, and speak a short sentence. Review and edit the appended transcript. Try again with microphone permission denied and check that your typed draft remains editable. Urdu recognition depends on the browser's speech service. Browser speech audio may be processed by that service.
-6. At 320 px, check the form and accessibility settings with the text scale set to 150%.
+1. From the repository root, run `python -m http.server 8000 --bind 127.0.0.1 --directory submissions/ciphers-awaaz/app` and open [the local app](http://127.0.0.1:8000/).
+2. Open **Accessibility settings**, select **اردو**, and try **A+** and **High contrast**. In the filing form, choose a category. Use **بول کر لکھیں** in a browser with speech recognition, or use a fictional sample and edit it. Submit, then try **Copy ID** and the two receipt listening buttons.
+3. In **Track & monitor**, find the new ticket by ID and check its deadline and timeline. Use **Simulate overdue**, or open the already-overdue `AWZ-DEMO-02`. Select **Escalate to Higher Authority**. Verify the authority, timestamps, overdue duration, and new timeline entry. Try copying, listening in either language, and **Print / Save PDF**. Close the slip to return to tracking.
+4. Open the awaiting-confirmation example `AWZ-DEMO-03`, confirm resolution, then reopen it. Add a follow-up note while it is open and reload to verify persistence. **Reset demo data** restores the four fictional examples and keeps user-filed tickets.
 
-7. Select a sample phrase, edit the text, and submit. Check the receipt, copy the ID, try read-aloud, and reload to see the saved ticket. Read-aloud requires a matching device voice.
-
-8. Open **Track & monitor** and find a fictional example by ID, status, department, or complaint text. Try the combined filters and read the selected status in Urdu or English.
-9. On an active example, use **Mark ready for citizen check**, then **Confirm resolved** or **Reopen complaint**. Add a follow-up note while the ticket is open and check the timestamped timeline. Try **Simulate overdue** on another active example and open the Higher Authority preview. Simulation keeps the original deadline on record. Reopening uses that original deadline to determine the status.
-10. Under **Tracking settings**, choose **Reset demo data** to restore the four fictional examples. Your own submissions stay saved. The Higher Authority preview shows the escalation destination and does not send a complaint.
+Chrome checks covered keyboard activation and focus return, Urdu RTL at 320 px with 150% text and high contrast, blocked storage, clipboard fallback, and slip-only PDF output. Voice selection and the missing-Urdu fallback were exercised with simulated voices. Device playback and live dictation depend on the installed browser speech features.
 
 ## Credits
 
-The design uses native HTML, CSS, JavaScript, and system fonts. The interface uses original inline SVG icons and a CSS listening animation. OpenAI Codex assisted with planning, implementation, and local checks.
+Built with native HTML, CSS, JavaScript, browser speech APIs, Noto Naskh Arabic and system fonts, and original inline SVG icons. OpenAI Codex assisted with planning, implementation, documentation, and automated local checks.
+
+
+The following photographs are locally cropped and compressed to WebP under the [Pexels license](https://www.pexels.com/license/). Depicted places and people illustrate use cases.
+
+| Placement | Photograph |
+| --- | --- |
+| Home | [Lahore street vendors by Ahmar Graphy](https://www.pexels.com/photo/32871300/) |
+| Water | [Handpump in Pakistan by Anzal Memon](https://www.pexels.com/photo/40672902/) |
+| Electricity | [Electricity pylons by Amit Mehra](https://www.pexels.com/photo/20724134/) |
+| Hospital | [Hospital hallway by RDNE Stock project](https://www.pexels.com/photo/6129141/) |
+| Sanitation | [Garbage bins by Yori H](https://www.pexels.com/photo/19775307/) |
+| Safety | [Lit street light by Mathilde Langevin](https://www.pexels.com/photo/11843337/) |
+| How it works | [Woman on the phone by Antoni Shkraba](https://www.pexels.com/photo/5206291/) |
+| Help | [Walking in Lahore by Shazaf Zafar](https://www.pexels.com/photo/9255443/) |
+
+The self-hosted Arabic subset of Noto Naskh Arabic uses the [SIL Open Font License](app/assets/OFL-Noto-Naskh-Arabic.txt).
