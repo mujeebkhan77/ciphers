@@ -3,44 +3,202 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#edf3ef">
-  <title>Awaaz | Citizen portal</title>
+  <meta name="theme-color" content="#075E54">
+  <title>Awaaz | Citizen Portal — Your voice. Your rights. Your resolution.</title>
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-text="skip">Skip to main content</a>
+
   <header class="site-header">
     <div class="container header-inner">
-      <div class="brand">
+      <a class="brand" href="#main">
         <span class="brand-mark wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
         <span>
           <span class="brand-name" data-text="brand">Awaaz</span>
           <span class="brand-caption" data-text="portal">Citizen portal</span>
         </span>
+      </a>
+
+      <div class="header-actions">
+        <div class="quick-a11y" role="group" aria-label="Quick accessibility controls">
+          <button id="quick-lang" class="chip-btn" type="button" aria-label="Switch language">
+            <span class="quick-lang-label">اردو</span>
+          </button>
+          <button id="quick-smaller" class="chip-btn" type="button" aria-label="Decrease text size">A−</button>
+          <button id="quick-larger" class="chip-btn" type="button" aria-label="Increase text size">A+</button>
+          <button id="quick-contrast" class="chip-btn" type="button" aria-pressed="false" aria-label="Toggle high contrast">◐</button>
+        </div>
+
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <span data-text="menuToggle">Menu</span>
+        </button>
       </div>
-      <a class="header-link" href="#preferences" data-text="preferences">Accessibility settings</a>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="#main" data-text="navHome">Home</a>
+        <a class="nav-link" href="#categories" data-text="navFile">File complaint</a>
+        <a class="nav-link" href="#how-it-works" data-text="navHowItWorks">How it works</a>
+        <a class="nav-link" href="#quick-actions" data-text="navTrack">Track</a>
+        <a class="nav-link" href="#preferences" data-text="navAccessibility">Accessibility</a>
+      </nav>
     </div>
   </header>
 
   <main class="container" id="main" tabindex="-1">
     <section class="hero" aria-labelledby="welcome">
       <div class="hero-copy">
-        <h1 id="welcome" data-text="welcome">A voice for every citizen.</h1>
-        <p data-text="intro">Awaaz is a bilingual public-service complaint portal designed for equal access.</p>
+        <p class="hero-badge" data-text="heroBadge">Problem 2 • Equal Citizenship &amp; Access for All</p>
+        <h1 id="welcome" data-text="welcome">Your voice. Your rights. Your resolution.</h1>
+        <p class="hero-intro" data-text="intro">A voice-first, bilingual public-service complaint portal built for elderly citizens, people with disabilities, low-literacy users, women, and minorities.</p>
+        <div class="hero-cta-group">
+          <a class="btn btn-primary" href="#categories">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+              <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+              <line x1="12" y1="19" x2="12" y2="22"/>
+            </svg>
+            <span data-text="file">File a complaint</span>
+          </a>
+          <a class="btn btn-secondary" href="#quick-actions">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <path d="m21 21-4.3-4.3"/>
+            </svg>
+            <span data-text="track">Track a complaint</span>
+          </a>
+        </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="orbit orbit-outer"></div>
-        <div class="orbit orbit-middle"></div>
-        <div class="orbit orbit-inner"></div>
-        <div class="signal wave"><i></i><i></i><i></i><i></i><i></i></div>
+
+      <div class="hero-art">
+        <img class="hero-photo" src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80" alt="Citizens collaborating and sharing their voice" width="600" height="420" loading="eager">
       </div>
     </section>
 
-    <div class="workspace">
+    <section class="feature-strip" aria-label="Core accessibility pillars">
+      <div class="strip-item">
+        <span class="strip-dot" aria-hidden="true"></span>
+        <span data-text="stripVoice">Urdu &amp; English Voice</span>
+      </div>
+      <div class="strip-item">
+        <span class="strip-dot" aria-hidden="true"></span>
+        <span data-text="stripText">80%–150% Scalable Text</span>
+      </div>
+      <div class="strip-item">
+        <span class="strip-dot" aria-hidden="true"></span>
+        <span data-text="stripContrast">High-Contrast Theme</span>
+      </div>
+      <div class="strip-item">
+        <span class="strip-dot" aria-hidden="true"></span>
+        <span data-text="stripClosure">Citizen-Locked Closure</span>
+      </div>
+    </section>
+
+    <section class="section-block" id="categories" aria-labelledby="categories-heading">
+      <div class="section-head">
+        <h2 id="categories-heading" data-text="categoriesHeading">What issue are you facing?</h2>
+        <p class="section-intro" data-text="categoriesSub">Tap a problem area below. Awaaz automatically routes your complaint to the right department—you never have to guess.</p>
+      </div>
+
+      <div class="category-grid" role="group" aria-labelledby="categories-heading">
+        <button class="category-card" type="button" data-category="water" aria-pressed="false">
+          <img class="cat-photo" src="https://images.unsplash.com/photo-1581244277943-fe4a9c777189?auto=format&fit=crop&w=320&q=80" alt="" width="88" height="88" loading="lazy">
+          <span class="cat-body">
+            <strong class="cat-title" data-text="catWaterTitle">Water Supply</strong>
+            <span class="cat-desc" data-text="catWaterDesc">Shortages, pipeline leaks, contamination, or drainage blockages.</span>
+          </span>
+        </button>
+
+        <button class="category-card" type="button" data-category="electricity" aria-pressed="false">
+          <img class="cat-photo" src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=320&q=80" alt="" width="88" height="88" loading="lazy">
+          <span class="cat-body">
+            <strong class="cat-title" data-text="catElectricityTitle">Electricity</strong>
+            <span class="cat-desc" data-text="catElectricityDesc">Power outages, voltage faults, damaged lines, or transformers.</span>
+          </span>
+        </button>
+
+        <button class="category-card" type="button" data-category="healthcare" aria-pressed="false">
+          <img class="cat-photo" src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=320&q=80" alt="" width="88" height="88" loading="lazy">
+          <span class="cat-body">
+            <strong class="cat-title" data-text="catHealthcareTitle">Healthcare</strong>
+            <span class="cat-desc" data-text="catHealthcareDesc">Public clinics, hospital access, medicines, or emergency care.</span>
+          </span>
+        </button>
+
+        <button class="category-card" type="button" data-category="sanitation" aria-pressed="false">
+          <img class="cat-photo" src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=320&q=80" alt="" width="88" height="88" loading="lazy">
+          <span class="cat-body">
+            <strong class="cat-title" data-text="catSanitationTitle">Sanitation</strong>
+            <span class="cat-desc" data-text="catSanitationDesc">Garbage collection, street cleaning, or overflowing bins.</span>
+          </span>
+        </button>
+
+        <button class="category-card" type="button" data-category="safety" aria-pressed="false">
+          <img class="cat-photo" src="https://images.unsplash.com/photo-1555848962-6e79363ec58f?auto=format&fit=crop&w=320&q=80" alt="" width="88" height="88" loading="lazy">
+          <span class="cat-body">
+            <strong class="cat-title" data-text="catSafetyTitle">Harassment / Safety</strong>
+            <span class="cat-desc" data-text="catSafetyDesc">Safe, direct reporting for harassment, discrimination, or safety risks.</span>
+          </span>
+        </button>
+
+        <button class="category-card" type="button" data-category="other" aria-pressed="false">
+          <img class="cat-photo" src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=320&q=80" alt="" width="88" height="88" loading="lazy">
+          <span class="cat-body">
+            <strong class="cat-title" data-text="catOtherTitle">Other Public Issue</strong>
+            <span class="cat-desc" data-text="catOtherDesc">Roads, street lights, civic offices, or other municipal services.</span>
+          </span>
+        </button>
+      </div>
+
+      <div id="category-selection-bar" class="selection-bar" hidden aria-live="polite">
+        <div class="selection-info">
+          <span class="selection-label" data-text="selectedCategoryPrefix">Selected category:</span>
+          <strong id="selected-category-name"></strong>
+        </div>
+        <p class="selection-note" data-text="comingSoonNote">Interactive voice filing, tracking, and citizen closure workflows are being connected in the next milestone.</p>
+      </div>
+    </section>
+
+    <section class="section-block" id="how-it-works" aria-labelledby="how-heading">
+      <div class="section-head">
+        <h2 id="how-heading" data-text="howHeading">How Awaaz works</h2>
+        <p class="section-intro" data-text="howSub">Three transparent steps from your voice to confirmed resolution.</p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="step-card">
+          <span class="step-num" aria-hidden="true">01</span>
+          <h3 data-text="step1Title">1. Tap &amp; Speak</h3>
+          <p data-text="step1Desc">Pick a large visual category and speak in Urdu or English—or type if you prefer.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num" aria-hidden="true">02</span>
+          <h3 data-text="step2Title">2. Auto-Route &amp; Timer</h3>
+          <p data-text="step2Desc">Awaaz assigns the right department, issues a tracking ID, and starts a live response countdown.</p>
+        </article>
+        <article class="step-card">
+          <span class="step-num" aria-hidden="true">03</span>
+          <h3 data-text="step3Title">3. You Confirm Closure</h3>
+          <p data-text="step3Desc">Departments cannot close your ticket alone. Only you confirm when the issue is truly resolved.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="equal-access-banner" aria-labelledby="equal-access-heading">
+      <h2 id="equal-access-heading" data-text="equalAccessHeading">Built for equal citizenship</h2>
+      <p data-text="equalAccessBody">Inspired by Quaid-e-Azam's principle of equal rights for every citizen regardless of faith, gender, or ability. Awaaz removes English-only barriers, tiny text, and opaque department handoffs.</p>
+    </section>
+
+    <div class="workspace" id="quick-actions">
       <section class="panel settings" id="preferences" tabindex="-1" aria-labelledby="settings-title">
         <h2 id="settings-title" data-text="preferences">Accessibility settings</h2>
-        <p class="section-intro" data-text="settingsIntro">Make Awaaz easier to read and use.</p>
+        <p class="section-intro" data-text="settingsIntro">Make Awaaz easier to read and use across every screen.</p>
         <noscript><p>Enable JavaScript to change accessibility settings.</p></noscript>
 
         <fieldset class="setting-row">
@@ -69,34 +227,55 @@
             <span class="toggle-state" aria-hidden="true">Off</span>
           </button>
         </div>
+
+        <div class="contrast-row">
+          <button id="reduce-motion" class="contrast-toggle" type="button" aria-pressed="false">
+            <span data-text="reduceMotion">Reduce motion</span>
+            <span class="toggle-state" aria-hidden="true">Off</span>
+          </button>
+        </div>
+
+        <div class="reset-row">
+          <button id="reset-settings" class="btn-reset" type="button" data-text="resetSettings">Reset all settings</button>
+        </div>
         <p id="storage-status" class="storage-status" role="status"></p>
       </section>
 
       <aside class="panel preview" aria-labelledby="preview-title">
-        <h2 id="preview-title" data-text="preview">Portal preview</h2>
-        <p class="section-intro" id="preview-note" data-text="previewIntro">Complaint services are unavailable in this preview.</p>
+        <h2 id="preview-title" data-text="preview">Quick actions</h2>
+        <p class="section-intro" id="preview-note" data-text="previewIntro">Start a new complaint or check an existing tracking ID.</p>
         <ul class="preview-list">
           <li>
-            <article class="preview-card" tabindex="0" aria-labelledby="file-title" aria-describedby="file-note preview-note">
+            <a class="preview-card preview-link" href="#categories">
               <span class="preview-icon document-icon" aria-hidden="true"></span>
-              <div>
-                <h3 id="file-title" data-text="file">File a complaint</h3>
-                <p id="file-note" data-text="fileDescription">Tell us about a public-service issue.</p>
-              </div>
-            </article>
+              <span>
+                <strong class="preview-card-title" data-text="file">File a complaint</strong>
+                <span class="preview-card-desc" data-text="fileDescription">Speak in Urdu or English, or tap a category icon—no complex forms.</span>
+              </span>
+            </a>
           </li>
           <li>
-            <article class="preview-card" tabindex="0" aria-labelledby="track-title" aria-describedby="track-note preview-note">
+            <a class="preview-card preview-link" href="#how-it-works">
               <span class="preview-icon tracking-icon" aria-hidden="true"></span>
-              <div>
-                <h3 id="track-title" data-text="track">Track a complaint</h3>
-                <p id="track-note" data-text="trackDescription">Check the status of a complaint you filed.</p>
-              </div>
-            </article>
+              <span>
+                <strong class="preview-card-title" data-text="track">Track a complaint</strong>
+                <span class="preview-card-desc" data-text="trackDescription">Enter your tracking ID to see live deadlines and department updates.</span>
+              </span>
+            </a>
           </li>
         </ul>
       </aside>
     </div>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong data-text="footerTitle">Awaaz — Team Ciphers</strong>
+        <p class="footer-note" data-text="footerNote">Digital Pakistan Mini Hackathon Prototype (Problem 2). Department routing and local storage are simulated for demonstration—do not enter real CNICs, phone numbers, or sensitive personal data.</p>
+      </div>
+      <a class="header-link" href="#main" data-text="footerBackTop">Back to top</a>
+    </div>
+  </footer>
 </body>
 </html>
